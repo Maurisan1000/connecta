@@ -1,0 +1,9 @@
+CONNECTA SOLUCOES - SITE INSTITUCIONAL
+
+Atualizacao desta versao:
+- Inclusao do Instagram no bloco Fale com a Connecta: @connecta.solucoes_
+- Link clicavel para https://www.instagram.com/connecta.solucoes_/
+- Rodape atualizado com Connecta Solucoes e a assinatura: Diagnostico por imagem • Telerradiologia • Tecnologia em saude.
+- Mantidos os dados de localizacao, telefone e e-mail ja informados.
+
+Publicacao: envie index.html e a pasta assets para a pasta publica da hospedagem.
