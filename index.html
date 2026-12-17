@@ -549,6 +549,161 @@ a { overflow-wrap: anywhere; }
     <div class="copyright">© 2026 Connecta Soluções. Todos os direitos reservados.</div>
   </div>
 </footer>
+
+<!-- WHATSAPP CONNECTA SOLUÇÕES -->
+
+<div id="connecta-whatsapp">
+
+  <button id="wa-main">✆ Fale conosco</button>
+
+  <div id="wa-panel" hidden>
+    <div class="wa-header">
+      <strong>Connecta Soluções</strong>
+      <button id="wa-close">✕</button>
+      <small>Escolha um atendimento</small>
+    </div>
+
+    <div id="wa-contacts"></div>
+  </div>
+
+</div>
+
+<style>
+#wa-main {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  background: #16a34a;
+  color: white;
+  border: none;
+  border-radius: 40px;
+  padding: 15px 22px;
+  cursor: pointer;
+  z-index: 99999;
+  font-size: 16px;
+  box-shadow: 0 4px 15px #0003;
+}
+
+#wa-panel {
+  position: fixed;
+  right: 22px;
+  bottom: 85px;
+  width: 310px;
+  max-width: calc(100vw - 44px);
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 5px 25px #0003;
+  z-index: 99999;
+  font-family: Arial, sans-serif;
+}
+
+.wa-header {
+  background: #075e54;
+  color: white;
+  padding: 18px;
+}
+
+.wa-header small {
+  display: block;
+  margin-top: 8px;
+}
+
+#wa-close {
+  float: right;
+  background: transparent;
+  color: white;
+  border: 0;
+  cursor: pointer;
+}
+
+.wa-contact {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  text-decoration: none;
+  color: #222;
+  border-bottom: 1px solid #eee;
+}
+
+.wa-contact:hover {
+  background: #f3f8f5;
+}
+
+.wa-icon {
+  font-size: 25px;
+  color: #16a34a;
+}
+
+.wa-contact small {
+  display: block;
+  color: #777;
+  margin-top: 4px;
+}
+</style>
+
+<script>
+const contatos = [
+  {
+    setor: "Comercial Região Centro Oeste",
+    descricao: "Propostas Comerciais RIS/PACS ou Locações de Equipamentos",
+    numero: "5561993235667"
+  },
+  {
+    setor: "Comercial Região Sudesde",
+    descricao: "Propostas Comerciais RIS/PACS ou Locações de Equipamentos",
+    numero: "5531975016513"
+  },
+  {
+    setor: "Suporte Técnico Geral",
+    descricao: "Informações e assistencia técnica de serviços",
+    numero: "5531975016513"
+  }
+];
+
+const painel = document.getElementById("wa-panel");
+const lista = document.getElementById("wa-contacts");
+
+contatos.forEach(c => {
+  const link = document.createElement("a");
+
+  link.className = "wa-contact";
+  link.href = `https://wa.me/${c.numero}?text=${encodeURIComponent(
+    "Olá! Vim pelo portal da Connecta Soluções."
+  )}`;
+
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+
+  const icon = document.createElement("span");
+  icon.className = "wa-icon";
+  icon.textContent = "◉";
+
+  const info = document.createElement("span");
+
+  const nome = document.createElement("strong");
+  nome.textContent = c.setor;
+
+  const descricao = document.createElement("small");
+  descricao.textContent = c.descricao;
+
+  info.append(nome, descricao);
+  link.append(icon, info);
+  lista.appendChild(link);
+});
+
+document.getElementById("wa-main").onclick = () => {
+  painel.hidden = !painel.hidden;
+};
+
+document.getElementById("wa-close").onclick = () => {
+  painel.hidden = true;
+};
+</script>
+
+<!-- FIM WHATSAPP CONNECTA -->
+
 <script>
   // O formulário prepara uma mensagem para o aplicativo de e-mail do visitante.
   // Para envio direto pelo site, conecte-o posteriormente a um serviço/backend seguro.
