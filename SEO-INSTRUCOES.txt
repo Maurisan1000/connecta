@@ -31,3 +31,23 @@ Importante:
 - A página continua sendo uma página institucional única; o sitemap lista apenas
   a URL canônica real. Páginas separadas podem ser criadas futuramente para cada
   serviço, se houver conteúdo próprio e informações validadas.
+
+
+PRÉVIA AO COMPARTILHAR O LINK (WHATSAPP / REDES SOCIAIS)
+-------------------------------------------------------
+Foi adicionada a imagem assets/connecta-compartilhamento.jpg (1200x630)
+e configurados og:image, og:title, og:description, og:url e Twitter Card.
+A prévia é lida pelos robôs de compartilhamento a partir dos metadados Open Graph.
+
+Depois de publicar:
+1. Envie a pasta assets completa e o index.html atualizado para o servidor.
+2. Confirme que esta URL abre publicamente:
+   https://grupoconnecta.com.br/assets/connecta-compartilhamento.jpg
+3. Teste o endereço no Sharing Debugger do Facebook/Meta e atualize o cache,
+   se disponível. O WhatsApp pode manter a prévia antiga em cache por algum tempo.
+4. Ao compartilhar, envie o link completo https://grupoconnecta.com.br/.
+
+Observação: o cartão não é desenhado por JavaScript dentro da página. WhatsApp,
+Facebook e outros serviços montam a prévia lendo os metadados Open Graph do HTML
+e baixando a imagem indicada em og:image. Por isso a imagem precisa estar no
+servidor, acessível sem login e sem bloqueio por robots/firewall.

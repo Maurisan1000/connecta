@@ -41,3 +41,5 @@ O banner principal foi reduzido de forma responsiva: altura mínima de 440px em 
 
 
 SEO atualizado: consulte SEO-INSTRUCOES.txt para as melhorias e os passos após a publicação.
+
+Prévia de compartilhamento: assets/connecta-compartilhamento.jpg (Open Graph 1200x630), configurada no index.html.
