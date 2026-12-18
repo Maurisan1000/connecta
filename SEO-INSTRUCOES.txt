@@ -1,38 +1,33 @@
-CONNECTA SOLUÇÕES — SEO / INDEXAÇÃO GOOGLE
+SEO - CONNECTA SOLUÇÕES
+======================
 
-Este pacote foi otimizado a partir do ZIP enviado nesta conversa, preservando o layout, os estilos, os recursos e a estrutura original do site.
+O que foi aprimorado no portal:
+- Title e meta description direcionados aos serviços efetivamente apresentados.
+- Canonical preservado para https://grupoconnecta.com.br/.
+- Metadados Open Graph e Twitter para compartilhamento social.
+- Dados estruturados Schema.org: Organization, WebSite, WebPage, Service e FAQPage.
+- Textos alternativos das imagens refinados sem trocar as imagens.
+- Largura/altura e decoding async adicionados às imagens para reduzir mudanças de layout.
+- Sitemap atualizado e robots.txt preservado.
+- Idioma pt-BR, viewport mobile e preload da imagem principal preservados.
 
-INCLUÍDO
-- index.html com título SEO e meta description;
-- canonical para https://grupoconnecta.com.br/;
-- instruções para indexação (robots e googlebot);
-- Open Graph e Twitter Cards para compartilhamento;
-- dados estruturados Schema.org (Organization e WebSite);
-- robots.txt;
-- sitemap.xml;
-- link do telefone de contato direcionando ao WhatsApp.
+Após publicar:
+1. Publique todos os arquivos mantendo a pasta assets e suas subpastas.
+2. Acesse https://grupoconnecta.com.br/robots.txt e confirme que está acessível.
+3. Acesse https://grupoconnecta.com.br/sitemap.xml e confirme que abre sem erro.
+4. Cadastre/verifique o domínio no Google Search Console.
+5. Envie o sitemap: https://grupoconnecta.com.br/sitemap.xml.
+6. Use a inspeção de URL do Search Console para solicitar rastreamento da página inicial.
+7. Teste os dados estruturados no Rich Results Test e a página no PageSpeed Insights.
+8. Atualize os perfis e diretórios empresariais oficiais com o mesmo nome, telefone, endereço e site.
 
-PUBLICAÇÃO
-1. Faça backup da versão atual do site.
-2. Extraia o ZIP e envie TODO o conteúdo da pasta do site para a raiz pública do domínio grupoconnecta.com.br.
-3. Preserve a pasta assets e seus arquivos.
-4. Confirme que abrem:
-   https://grupoconnecta.com.br/
-   https://grupoconnecta.com.br/robots.txt
-   https://grupoconnecta.com.br/sitemap.xml
-5. Acesse https://search.google.com/search-console
-6. Adicione e valide a propriedade do domínio (DNS).
-7. Em Sitemaps, envie: sitemap.xml
-8. Em Inspeção de URL, informe https://grupoconnecta.com.br/ e solicite indexação.
-
-IMPORTANTE
-- A validação do Search Console deve ser feita pelo proprietário do domínio; não foi inserido token de verificação de terceiros.
-- O Google decide quando rastrear/indexar e em qual posição exibir o site. SEO não garante indexação imediata ou primeira página.
-- Este pacote contém a página institucional atual. Se forem criadas novas páginas/URLs, o sitemap deverá ser ampliado.
-- Confirme endereço, telefone e perfil social antes de publicar.
-
-
-RESPONSIVIDADE
-- A página inclui viewport responsivo e regras CSS para celulares (até 767px), tablets (768–1024px) e telas maiores.
-- Faça a publicação de todos os arquivos do ZIP, preservando a pasta assets.
-- Antes de publicar definitivamente, teste o menu, formulários, botões e seções em celulares e tablets reais.
+Importante:
+- SEO não garante posição ou indexação imediata; o Google decide quando rastrear,
+  indexar e como classificar a página.
+- Não foi inserido Google Analytics, Tag Manager ou Pixel porque não foi fornecido
+  um ID oficial de medição.
+- Não foram adicionados prêmios, certificações, registros profissionais,
+  avaliações, horários ou promessas técnicas não confirmadas.
+- A página continua sendo uma página institucional única; o sitemap lista apenas
+  a URL canônica real. Páginas separadas podem ser criadas futuramente para cada
+  serviço, se houver conteúdo próprio e informações validadas.

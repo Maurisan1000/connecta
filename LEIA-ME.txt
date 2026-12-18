@@ -1,9 +1,43 @@
-CONNECTA SOLUCOES - SITE INSTITUCIONAL
+CONNECTA SOLUCOES - NOVO PORTAL INSTITUCIONAL
 
-Atualizacao desta versao:
-- Inclusao do Instagram no bloco Fale com a Connecta: @connecta.solucoes_
-- Link clicavel para https://www.instagram.com/connecta.solucoes_/
-- Rodape atualizado com Connecta Solucoes e a assinatura: Diagnostico por imagem • Telerradiologia • Tecnologia em saude.
-- Mantidos os dados de localizacao, telefone e e-mail ja informados.
+ARQUIVOS
+- index.html: pagina principal completa, responsiva, com CSS e JavaScript incorporados.
+- assets/: logomarca e imagens locais utilizadas pelo portal.
+- robots.txt: orientacao para robos de busca.
+- sitemap.xml: mapa XML inicial do site.
 
-Publicacao: envie index.html e a pasta assets para a pasta publica da hospedagem.
+PUBLICACAO
+1. Faca backup da versao atual do site.
+2. Envie o conteudo desta pasta para a raiz publica do dominio (normalmente public_html ou www).
+3. Preserve o dominio https://grupoconnecta.com.br/ e a pasta /assets.
+4. Teste o site em desktop e celular apos a publicacao.
+
+WHATSAPP - ATENCAO
+Dois contatos foram mantidos conforme os numeros exibidos no portal atual:
+- Comercial: +55 61 99323-5667
+- Atendimento: +55 31 97501-6513
+
+O terceiro canal (Suporte tecnico) esta preparado, mas sem numero ativo para evitar publicar um telefone incorreto. No final do index.html, procure whatsappContacts e preencha o campo number do terceiro contato com DDI + DDD + numero, somente digitos.
+
+FORMULARIO
+O formulario abre o aplicativo de e-mail do visitante (mailto) com a mensagem preenchida. Para envio automatico sem depender do aplicativo de e-mail, sera necessario conectar um servico/backend de formularios e configurar protecao antispam.
+
+DADOS A CONFIRMAR ANTES DA PUBLICACAO
+- Confirmar o numero oficial do terceiro WhatsApp.
+- Confirmar se o endereco exibido no site atual continua correto.
+- Confirmar se o portal de laudos continua em https://laudo.grupoconnecta.com.br/.
+- Revisar textos tecnicos, modelos/disponibilidade de equipamentos e escopos contratuais.
+- Atualizar sitemap e criar paginas individuais de servicos, caso sejam adicionadas URLs novas.
+
+SEO
+O index.html inclui title, meta description, canonical, robots, Open Graph, Twitter Card e dados estruturados Organization/WebSite. O sitemap atual inclui a pagina inicial. A indexacao depende de rastreamento do Google; este pacote nao envia automaticamente o sitemap ao Search Console.
+
+IMAGENS
+As imagens de equipamentos/ambientes sao ilustrativas. Confirmar direitos de uso e substituir por fotos dos modelos efetivamente ofertados quando disponiveis.
+
+
+AJUSTE DE LAYOUT (18/12/2026)
+O banner principal foi reduzido de forma responsiva: altura mínima de 440px em telas maiores e altura automática em celulares, com espaçamentos e tipografia ajustados para manter a composição equilibrada. Nenhuma outra seção ou conteúdo foi removido.
+
+
+SEO atualizado: consulte SEO-INSTRUCOES.txt para as melhorias e os passos após a publicação.

@@ -1,314 +1,225 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="A Connecta Soluções integra telerradiologia, emissão de laudos médicos, plataforma PACS/RIS em nuvem e locação de equipamentos para clínicas, hospitais e centros de diagnóstico por imagem.">
-  <title>Connecta Soluções | Telerradiologia, Locação, PACS/RIS e Diagnóstico por Imagem</title>
-  <style>
-    :root{
-      --navy:#002080; --navy2:#003090; --teal:#008000; --teal2:#087a24;
-      --ink:#10264a; --muted:#52647b; --pale:#f3f7f2; --white:#fff;
-      --green:#008000; --green-bright:#12a52b;
-      --shadow:0 14px 36px rgba(0,32,128,.12); --radius:22px;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff}
-    a{text-decoration:none;color:inherit}
-    .container{width:min(1200px,calc(100% - 44px));margin:auto}
-    header{height:88px;background:rgba(255,255,255,.97);display:flex;align-items:center;position:sticky;top:0;z-index:20;box-shadow:0 3px 18px rgba(5,30,60,.07)}
-    .nav{display:flex;align-items:center;justify-content:space-between;gap:25px}
-    .brand{display:flex;align-items:center;gap:14px;min-width:220px}
-    .brand-logo{display:block;width:210px;height:auto;max-height:72px;object-fit:contain}
-    footer .brand-logo{width:190px;max-height:64px}
-    .brand-name{font-size:27px;font-weight:850;letter-spacing:-1.5px;color:var(--navy);line-height:1}
-    .brand-name span{color:var(--teal2)}
-    .brand-sub{font-size:10px;letter-spacing:3px;font-weight:800;color:var(--teal2);text-align:right;margin-top:4px}
-    .brand-divider{height:48px;width:1px;background:#cbd6e1;margin:0 8px}
-    .brand-tag{font-size:13px;font-weight:700;line-height:1.3;color:var(--navy);max-width:155px}
-    nav{display:flex;align-items:center;gap:27px;font-size:14px;font-weight:700;color:#0b1c36}
-    nav a{transition:color .2s} nav a:hover{color:var(--teal2)}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 23px;border-radius:999px;background:var(--teal);color:#00283c;font-weight:800;border:0;box-shadow:0 8px 18px rgba(0,128,0,.18);transition:.2s}
-    .btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
-    .header-actions{display:flex;align-items:center;gap:8px;white-space:nowrap}
-    .header-actions .btn{padding:10px 16px;font-size:13px;gap:7px;box-shadow:0 5px 13px rgba(7,29,59,.10)}
-    .header-actions .btn-client{padding:9px 15px}
-    .btn-client{background:var(--navy2);color:#fff;border:1.5px solid var(--navy2);box-shadow:0 8px 18px rgba(7,29,59,.13)}
-    .btn-client:hover{background:#004080;color:#fff}
-    .btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.9);box-shadow:none}
-    .menu-toggle{display:none;border:0;background:none;font-size:27px;color:var(--navy)}
-    .hero{position:relative;isolation:isolate;min-height:455px;display:flex;align-items:center;overflow:hidden;color:white;background:linear-gradient(90deg,rgba(4,23,48,.98) 0%,rgba(5,36,68,.94) 42%,rgba(5,35,65,.35) 100%),url('assets/im001.png') center/cover}
-    .hero:before{content:"";position:absolute;z-index:-1;left:-150px;top:-80px;width:330px;height:650px;border:2px solid rgba(0,128,0,.55);border-radius:50%;transform:rotate(22deg);box-shadow:30px 0 0 rgba(0,128,0,.08),60px 0 0 rgba(0,128,0,.05)}
-    .hero-content{max-width:600px;padding:62px 0 72px}
-    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:#36bd4c;font-size:12px;font-weight:850;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
-    .eyebrow:before{content:"";width:26px;height:2px;background:var(--teal)}
-    h1{font-size:clamp(36px,4.2vw,57px);line-height:1.07;letter-spacing:-2px;margin:0 0 18px;font-weight:850}
-    h1 span{color:#28b43b}
-    .hero p{font-size:17px;line-height:1.55;color:#e0eaf4;max-width:540px;margin:0 0 27px}
-    .hero-actions{display:flex;gap:15px;flex-wrap:wrap}
-    .quick-services{position:relative;margin-top:-1px;background:#fff;padding:0 0 14px}
-    .service-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:15px;transform:translateY(0)}
-    .service-card{background:#f5f8fb;border:1px solid #edf1f5;border-radius:19px;padding:22px 19px 20px;min-height:146px;display:flex;gap:15px;align-items:flex-start;box-shadow:0 8px 20px rgba(7,29,59,.035)}
-    .service-icon{flex:0 0 42px;color:var(--teal2)}
-    .service-icon svg{width:40px;height:40px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-    .service-card h3{font-size:16px;line-height:1.2;margin:5px 0 13px;color:var(--navy);font-weight:850}
-    .service-card p{font-size:12.5px;line-height:1.4;color:#263c59;margin:0}
-    .pacs-band{display:grid;grid-template-columns:1.35fr 1fr;min-height:230px;background:var(--navy);color:#fff;overflow:hidden}
-    .pacs-photo{background:linear-gradient(90deg,rgba(7,29,59,.05),rgba(7,29,59,.2)),url('assets/im002.png') center/cover;min-height:230px}
-    .pacs-copy{padding:40px clamp(30px,5vw,80px);display:flex;align-items:center;gap:28px;position:relative;background:linear-gradient(120deg,#082b50,#061b38)}
-    .pacs-copy:before{content:"";position:absolute;left:-34px;top:-20px;height:125%;width:60px;border-left:8px solid var(--teal);border-radius:50%}
-    .cloud-icon{width:92px;flex:0 0 92px;color:#fff}
-    .cloud-icon svg{width:90px;height:90px;stroke:currentColor;fill:none;stroke-width:1.5}
-    .pacs-copy h2{font-size:34px;line-height:1.05;margin:0 0 12px;letter-spacing:-1px}
-    .pacs-copy h2 span{color:#28b43b}
-    .pacs-copy p{font-size:15px;line-height:1.5;color:#e0eaf4;margin:0;max-width:380px}
-    .benefits{padding:25px 0;border-bottom:1px solid #e8eef3}
-    .benefit-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-    .benefit{display:flex;align-items:center;justify-content:center;gap:13px;padding:5px 10px;border-right:1px solid #cbd8e3}
-    .benefit:last-child{border:0}
-    .benefit svg{width:34px;height:34px;stroke:var(--teal2);fill:none;stroke-width:1.7;flex:0 0 auto}
-    .benefit span{font-size:13px;font-weight:700;line-height:1.35;color:#18304e}
-    .section{padding:82px 0}
-    .section-head{text-align:center;max-width:720px;margin:0 auto 42px}
-    .section-head .eyebrow{color:var(--teal2);justify-content:center}
-    h2.section-title{font-size:clamp(30px,3vw,42px);line-height:1.12;letter-spacing:-1.2px;color:var(--navy);margin:0 0 14px}
-    .section-head p{font-size:16px;line-height:1.6;color:var(--muted);margin:0}
-    .solutions{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-    .solution{border:1px solid #e5edf3;border-radius:20px;padding:28px;background:#fff;box-shadow:0 10px 30px rgba(7,29,59,.05);transition:.2s}
-    .solution:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
-    .solution-icon{width:54px;height:54px;border-radius:16px;background:#e8f5e9;color:var(--teal2);display:grid;place-items:center;margin-bottom:20px}
-    .solution-icon svg{width:29px;height:29px;stroke:currentColor;fill:none;stroke-width:1.8}
-    .solution h3{font-size:20px;color:var(--navy);margin:0 0 10px}
-    .solution p{font-size:14px;line-height:1.55;color:var(--muted);margin:0 0 17px}
-    .text-link{font-size:13px;font-weight:850;color:var(--teal2)}
-    .equipment{background:#f4f8fb}
-    .equipment-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-    .equipment-item{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 25px rgba(7,29,59,.06)}
-    .equipment-item img{width:100%;height:135px;object-fit:cover;display:block}
-    .equipment-item h3{font-size:15px;color:var(--navy);margin:0;padding:16px 15px 18px}
-    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
-    .about-visual{min-height:390px;border-radius:26px;background:linear-gradient(0deg,rgba(4,26,53,.2),rgba(4,26,53,.05)),url('assets/im003.png') center/cover;box-shadow:var(--shadow)}
-    .about-copy h2{font-size:39px;line-height:1.1;letter-spacing:-1.4px;color:var(--navy);margin:0 0 18px}
-    .about-copy p{color:var(--muted);line-height:1.65;font-size:15px}
-    .check-list{list-style:none;padding:0;margin:24px 0;display:grid;gap:13px}
-    .check-list li{display:flex;gap:11px;align-items:flex-start;font-size:14px;font-weight:700;color:#1a3554}
-    .check-list li:before{content:"✓";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e2f3e4;color:#087a24;font-weight:900;flex:0 0 22px}
-    .cta{background:linear-gradient(110deg,#061b38,#0a3a60);color:#fff;padding:58px 0}
-    .cta-inner{display:flex;justify-content:space-between;align-items:center;gap:30px}
-    .cta h2{font-size:32px;line-height:1.12;margin:0 0 10px;letter-spacing:-.8px}
-    .cta p{margin:0;color:#d4e2ef;font-size:15px}
-    footer{background:#04152d;color:#dce7f1;padding:48px 0 25px}
-    .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:35px}
-    footer .brand-name{color:#fff}footer .brand-tag{color:#dce7f1}
-    footer p,footer a{font-size:13px;line-height:1.7;color:#c0cfde}
-    footer h4{color:#fff;margin:0 0 15px;font-size:14px}
-    .footer-links{display:grid;gap:7px}
-    .copyright{border-top:1px solid rgba(255,255,255,.13);margin-top:35px;padding-top:20px;font-size:12px;color:#9db0c4}
-    @media(max-width:1050px){
-      nav{gap:15px}.brand{min-width:auto}.brand-tag,.brand-divider{display:none}
-      .service-grid{grid-template-columns:repeat(3,1fr)}.equipment-grid{grid-template-columns:repeat(3,1fr)}
-      .benefit-grid{grid-template-columns:repeat(3,1fr)}.benefit:nth-child(3){border:0}
-    }
-    @media(max-width:760px){
-      header{height:74px}.container{width:min(100% - 30px,600px)}
-      .brand-logo{width:175px;max-height:58px}
-      nav{display:none;position:absolute;left:0;right:0;top:74px;background:#fff;padding:20px 25px 25px;box-shadow:0 15px 20px rgba(7,29,59,.12);flex-direction:column;align-items:flex-start}
-      nav.open{display:flex}.menu-toggle{display:block}
-      .header-actions .btn-contact{display:none}.header-actions .btn-client{padding:9px 13px;font-size:12px}
-      .hero{min-height:520px;background-position:62% center}
-      .hero:after{content:"";position:absolute;inset:0;background:rgba(3,23,48,.32);z-index:-1}
-      .hero-content{padding:55px 0}.hero p{font-size:15px}
-      .service-grid{grid-template-columns:1fr 1fr;gap:10px}
-      .service-card{padding:16px 13px;min-height:145px;display:block}
-      .service-icon{margin-bottom:7px}.service-icon svg{width:32px;height:32px}
-      .service-card h3{font-size:14px;margin:0 0 8px}.service-card p{font-size:11.5px}
-      .pacs-band{grid-template-columns:1fr}.pacs-photo{min-height:190px}
-      .pacs-copy{padding:30px 25px}.pacs-copy:before{display:none}.pacs-copy h2{font-size:29px}
-      .cloud-icon{width:65px;flex-basis:65px}.cloud-icon svg{width:65px;height:65px}
-      .benefit-grid{grid-template-columns:1fr 1fr;gap:16px}
-      .benefit{justify-content:flex-start;border:0;padding:5px}
-      .section{padding:60px 0}.solutions{grid-template-columns:1fr}
-      .equipment-grid{grid-template-columns:1fr 1fr}.equipment-item img{height:115px}
-      .about-grid{grid-template-columns:1fr;gap:30px}.about-visual{min-height:260px}
-      .about-copy h2{font-size:32px}
-      .cta-inner{display:block}.cta .btn{margin-top:22px}
-      .footer-grid{grid-template-columns:1fr 1fr;gap:25px}
-    }
-    @media(max-width:420px){.service-grid{grid-template-columns:1fr}.service-card{display:flex;min-height:0}.service-icon{margin:0}.equipment-grid{grid-template-columns:1fr 1fr}.footer-grid{grid-template-columns:1fr}}
-  
-
-    /* Formulário de contato */
-    .contact-section{background:#f3f7f2;padding:78px 0}
-    .contact-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:38px;align-items:stretch}
-    .contact-intro{background:linear-gradient(145deg,#002080,#003b91);color:#fff;padding:34px;border-radius:22px;box-shadow:var(--shadow);height:100%;box-sizing:border-box;display:flex;flex-direction:column}
-    .contact-intro .eyebrow{color:#65d875}.contact-intro h2{font-size:32px;line-height:1.12;margin:0 0 15px}
-    .contact-intro p{color:#e0eaf4;line-height:1.65;font-size:15px}
-    .contact-note{margin-top:25px;padding-top:18px;border-top:1px solid rgba(255,255,255,.2);font-size:13px;color:#d8e6f5}
-
-    .contact-details{display:flex;flex-direction:column;gap:22px;margin-top:22px}
-    .contact-detail{display:flex;align-items:flex-start;gap:14px;min-width:0}
-    .contact-detail-icon{width:42px;height:42px;min-width:42px;border-radius:50%;background:#fff;color:#002080;display:flex;align-items:center;justify-content:center}
-    .contact-detail-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-    .contact-detail div{display:flex;flex-direction:column;gap:5px;min-width:0;padding-top:1px}
-    .contact-detail strong{font-size:15px;line-height:1.25;color:#fff}
-    .contact-detail span:not(.contact-detail-icon),.contact-detail a{font-size:13px;line-height:1.5;color:#e0eaf4;text-decoration:none;overflow-wrap:anywhere}
-    .contact-detail a:hover{text-decoration:underline;color:#fff}
-
-    .contact-form{background:#fff;border:1px solid #e1eadf;border-radius:22px;padding:32px;box-shadow:0 12px 32px rgba(0,32,128,.08);height:100%;box-sizing:border-box}
-    .contact-form h3{margin:0 0 8px;color:var(--navy);font-size:23px}.contact-form .form-help{margin:0 0 24px;color:var(--muted);font-size:13px}
-    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-    .form-field{display:flex;flex-direction:column;gap:7px}.form-field.full{grid-column:1/-1}
-    .form-field label{font-size:13px;font-weight:750;color:#17345b}
-    .form-field input,.form-field select,.form-field textarea{width:100%;border:1px solid #d5dfeb;border-radius:10px;padding:12px 13px;font:inherit;font-size:14px;color:#10264a;background:#fff;outline:none;transition:border .2s,box-shadow .2s}
-    .form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(0,128,0,.10)}
-    .form-field textarea{min-height:125px;resize:vertical}
-    .form-consent{display:flex;align-items:flex-start;gap:9px;margin:17px 0 20px;color:var(--muted);font-size:12px;line-height:1.45}
-    .form-consent input{margin-top:2px;accent-color:var(--green)}
-    .contact-form .btn{cursor:pointer;padding:12px 22px;font:inherit;font-size:14px}
-    .form-status{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:#e8f5e9;color:#075c1b;font-size:13px;line-height:1.5}
-    @media(max-width:760px){.contact-wrap{grid-template-columns:1fr;gap:20px}.contact-section{padding:58px 0}.contact-intro,.contact-form{padding:25px}.form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}}
-
-    /* Identidade Connecta: azul institucional + verde da logomarca */
-    body{background:#fff}
-    header{border-bottom:2px solid rgba(0,128,0,.12)}
-    nav a:hover{color:var(--green)}
-    .btn{background:var(--green);color:#fff;box-shadow:0 8px 18px rgba(0,128,0,.18)}
-    .btn:hover{background:#079b20}
-    .btn-client{background:var(--navy);color:#fff;border-color:var(--navy)}
-    .btn-client:hover{background:#00409a;color:#fff}
-    .hero{background-color:var(--navy)}
-    .hero:before{border-color:rgba(0,128,0,.55);box-shadow:30px 0 0 rgba(0,128,0,.08),60px 0 0 rgba(0,128,0,.05)}
-    .eyebrow{color:#49c65c}
-    .eyebrow:before{background:var(--green)}
-    .hero h1 span,.pacs-copy h2 span{color:#42c653}
-    .service-icon,.benefit svg{color:var(--green)}
-    .pacs-copy{background:linear-gradient(120deg,#003090,#001b68)}
-    .pacs-copy:before{border-left-color:var(--green)}
-    .solution-icon{background:#e8f5e9;color:var(--green)}
-    .text-link{color:var(--green)}
-    .equipment{background:#f3f7f2}
-    .cta{background:linear-gradient(110deg,#002080,#004080)}
-    .check-list li:before{background:#e2f3e4;color:var(--green)}
-    footer{background:#00164f}
-
-  
-    /* Nossas soluções: seis módulos alinhados à identidade Connecta */
-    .solutions-expanded{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-    .solutions-expanded .solution{min-height:260px;display:flex;flex-direction:column;align-items:flex-start}
-    .solutions-expanded .solution h3{max-width:320px;line-height:1.25}
-    .solutions-expanded .solution p{flex:1}
-    .solutions-expanded .solution-icon{background:#e8f5e9;color:var(--green)}
-    .solutions-expanded .solution:hover{border-color:rgba(0,128,0,.28);transform:translateY(-4px)}
-    @media(max-width:900px){.solutions-expanded{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:600px){.solutions-expanded{grid-template-columns:1fr;gap:14px}.solutions-expanded .solution{min-height:0}}
-
-  
-    .whatsapp-icon{width:17px;height:17px;display:inline-block;vertical-align:-3px;flex:0 0 17px}
-    a.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
-
-  
-    /* Logomarca do rodapé em branco para contraste sobre o fundo escuro */
-    footer .brand-logo{filter:brightness(0) invert(1)}
-
-  
-/* CONNECTA — RESPONSIVIDADE PARA CELULARES E TABLETS */
-*, *::before, *::after { box-sizing: border-box; }
-html { width: 100%; max-width: 100%; overflow-x: clip; scroll-behavior: smooth; }
-body { width: 100%; max-width: 100%; margin: 0; overflow-x: clip; }
-img, video, iframe, svg { max-width: 100%; }
-img { height: auto; }
-button, input, select, textarea { max-width: 100%; font: inherit; }
-a { overflow-wrap: anywhere; }
-.container, .wrapper, .section-container { width: min(100% - 40px, 1200px); margin-inline: auto; }
-
-@media (max-width: 1024px) {
-  .container, .wrapper, .section-container { width: min(100% - 36px, 100%); }
-  .hero, .hero-section, .banner { min-height: 430px; }
-  .hero-content, .banner-content { max-width: 58%; }
-  .services-grid, .solutions-grid, .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .footer-grid, .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .navbar, .nav-container, .header-inner { gap: 16px; }
-  .nav-links { gap: 14px; }
-}
-
-@media (max-width: 767px) {
-  .container, .wrapper, .section-container { width: calc(100% - 32px); }
-  section { scroll-margin-top: 76px; }
-  header, .site-header, .main-header { width: 100%; }
-  .header-inner, .nav-container, .navbar {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 10px; padding-block: 10px;
-  }
-  .logo, .brand, .brand-logo { max-width: min(190px, 58vw); height: auto; }
-  .nav-links {
-    width: 100%; display: flex; flex-wrap: wrap; justify-content: center;
-    gap: 8px 14px; padding: 8px 0;
-  }
-  .nav-links a { font-size: 13px; }
-  .header-actions, .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-  .header-actions .btn, .nav-actions .btn, .btn {
-    min-height: 40px; padding: 9px 13px; font-size: 13px; line-height: 1.2;
-  }
-  .hero, .hero-section, .banner {
-    min-height: 0; padding: 54px 0 42px; background-position: center;
-  }
-  .hero-content, .banner-content {
-    width: 100%; max-width: 100%; padding: 20px 0;
-  }
-  .hero h1, .hero-section h1, .banner h1 { font-size: clamp(28px, 8vw, 40px); line-height: 1.12; }
-  .hero p, .hero-section p, .banner p { font-size: 15px; line-height: 1.55; }
-  .hero-actions, .banner-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-  .services-grid, .solutions-grid, .cards-grid,
-  .footer-grid, .contact-grid, .features-grid {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-  .service-card, .solution-card, .feature-card { width: 100%; }
-  .section, .section-padding { padding-block: 48px; }
-  .section h2, section h2 { font-size: clamp(24px, 6vw, 32px); line-height: 1.2; }
-  .equipment-image, .pacs-image, .feature-image { width: 100%; height: auto; object-fit: cover; }
-  .pacs-band, .equipment-band, .split-section {
-    display: grid; grid-template-columns: minmax(0, 1fr) !important;
-  }
-  .pacs-band > *, .equipment-band > *, .split-section > * { min-width: 0; width: 100%; }
-  .contact-form, form { width: 100%; }
-  input, select, textarea { width: 100%; min-width: 0; }
-  .footer, footer { padding-block: 32px 24px; }
-  .footer > *, footer > * { min-width: 0; }
-  .footer .brand-logo, footer .brand-logo { max-width: 180px; }
-  .whatsapp-float, .whatsapp-button { max-width: calc(100vw - 32px); }
-}
-
-@media (max-width: 380px) {
-  .container, .wrapper, .section-container { width: calc(100% - 24px); }
-  .logo, .brand, .brand-logo { max-width: 150px; }
-  .header-actions .btn, .nav-actions .btn, .btn { padding: 8px 10px; font-size: 12px; }
-  .hero, .hero-section, .banner { padding-block: 40px 32px; }
-  .hero h1, .hero-section h1, .banner h1 { font-size: 27px; }
-}
-
-</style>
-
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="googlebot" content="index, follow">
-  <meta name="keywords" content="telerradiologia, PACS, PACS RIS, laudos médicos, diagnóstico por imagem, locação de tomografia, locação de ressonância magnética, raio-X digital, mamografia, ultrassonografia, tecnologia em saúde">
+  <meta name="theme-color" content="#092b55">
+  <meta name="application-name" content="Connecta Soluções">
+  <meta property="og:image:alt" content="Connecta Soluções: tecnologia e diagnóstico por imagem">
+  <meta name="twitter:title" content="Telerradiologia, PACS/RIS e Locação de Equipamentos | Connecta Soluções">
+  <meta name="twitter:description" content="Telerradiologia, laudos médicos, PACS/RIS e locação de equipamentos para diagnóstico por imagem.">
+  <meta name="twitter:image" content="https://grupoconnecta.com.br/assets/hero-radiologia.png">
+  <meta name="twitter:image:alt" content="Connecta Soluções: tecnologia e diagnóstico por imagem">
+  <meta name="description" content="Telerradiologia, laudos médicos, PACS/RIS e locação de tomografia, ressonância, mamografia e raio-X. Soluções Connecta para clínicas e hospitais em todo o Brasil.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
   <link rel="canonical" href="https://grupoconnecta.com.br/">
-  <meta name="theme-color" content="#002080">
+  <link rel="icon" href="assets/ico.png" type="image/png">
+  <link rel="preload" as="image" href="assets/hero-radiologia.png" fetchpriority="high">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Connecta Soluções">
-  <meta property="og:title" content="Connecta Soluções | Telerradiologia, PACS/RIS e Diagnóstico por Imagem">
-  <meta property="og:description" content="Telerradiologia, laudos médicos, PACS/RIS em nuvem e locação de equipamentos para diagnóstico por imagem.">
+  <meta property="og:title" content="Connecta Soluções | Telerradiologia, PACS/RIS e Locação de Equipamentos">
+  <meta property="og:description" content="Telerradiologia, laudos médicos, plataforma PACS/RIS e locação de equipamentos para diagnóstico por imagem. Soluções para clínicas, hospitais e centros de diagnóstico em todo o Brasil.">
   <meta property="og:url" content="https://grupoconnecta.com.br/">
-  <meta property="og:image" content="https://grupoconnecta.com.br/assets/connecta-logo.webp">
-  <meta property="og:image:alt" content="Logomarca Connecta Soluções">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Connecta Soluções | Diagnóstico por Imagem e Telerradiologia">
-  <meta name="twitter:description" content="Soluções integradas em telerradiologia, PACS/RIS e tecnologia para diagnóstico por imagem.">
-  <meta name="twitter:image" content="https://grupoconnecta.com.br/assets/connecta-logo.webp">
-  <link rel="preconnect" href="https://images.unsplash.com">
+  <meta property="og:image" content="https://grupoconnecta.com.br/assets/hero-radiologia.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Telerradiologia, PACS/RIS e Locação de Equipamentos | Connecta Soluções</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#002080;--navy2:#123f73;--blue:#1769aa;--green:#36a852;--green2:#21843d;--ink:#172b45;--muted:#65758a;--pale:#f3f7fb;--line:#e2eaf2;--white:#fff;--shadow:0 18px 48px rgba(9,43,85,.11);--radius:22px;--max:1200px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;color:var(--ink);font-family:'DM Sans',Arial,sans-serif;background:#fff}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}button,input,select,textarea{font:inherit}.container{width:min(var(--max),calc(100% - 44px));margin-inline:auto}.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--green2);font-size:12px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.eyebrow:before{content:'';width:25px;height:2px;background:currentColor}.section{padding:88px 0}.section-head{max-width:740px;margin:0 auto 42px;text-align:center}.section-head .eyebrow{justify-content:center}.section-head h2{font:800 clamp(30px,3.3vw,44px)/1.12 Manrope,sans-serif;letter-spacing:-1.5px;color:var(--navy);margin:15px 0}.section-head p{color:var(--muted);font-size:16px;line-height:1.7;margin:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:13px 21px;border:1px solid transparent;border-radius:999px;background:var(--green);color:#fff;font-weight:800;font-size:14px;box-shadow:0 9px 22px rgba(54,168,82,.2);transition:.2s;cursor:pointer}.btn:hover{transform:translateY(-2px);background:var(--green2)}.btn-light{background:#fff;color:var(--navy);box-shadow:none}.btn-light:hover{background:#edf5fb;color:var(--navy)}.btn-outline{background:transparent;border-color:rgba(255,255,255,.55);color:#fff;box-shadow:none}.btn-outline:hover{background:rgba(255,255,255,.1)}
+    header{height:84px;position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(226,234,242,.85)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;flex:0 0 auto}.brand img{width:190px;max-height:65px;object-fit:contain}.nav-links{display:flex;align-items:center;gap:24px;font-size:13px;font-weight:700;color:#002080}.nav-links a{transition:.2s}.nav-links a:hover{color:var(--green2)}.nav-actions{display:flex;align-items:center;gap:10px}.client-link{font-size:12px;font-weight:800;color:var(--navy);padding:10px 12px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}.menu-toggle{display:none;border:0;background:transparent;color:var(--navy);font-size:26px;padding:8px;cursor:pointer}
+    .hero{position:relative;isolation:isolate;min-height:440px;display:flex;align-items:center;color:#fff;background:var(--navy) url('assets/hero-radiologia.png') center/cover no-repeat;overflow:hidden}.hero:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,27,54,.97) 0%,rgba(5,35,68,.91) 43%,rgba(5,35,68,.28) 100%)}.hero:after{content:'';position:absolute;z-index:-1;width:540px;height:540px;border:1px solid rgba(78,190,112,.3);border-radius:50%;right:-200px;bottom:-310px;box-shadow:0 0 0 50px rgba(78,190,112,.05),0 0 0 100px rgba(78,190,112,.035)}.hero-content{max-width:700px;padding:58px 0}.hero .eyebrow{color:#42c653}.hero h1{font:800 clamp(36px,4.6vw,58px)/1.04 Manrope,sans-serif;letter-spacing:-2.2px;margin:15px 0}.hero h1 span{color:#42c653}.hero p{max-width:620px;color:#e1eaf4;font-size:16px;line-height:1.6;margin:0 0 22px}.hero-actions{display:flex;flex-wrap:wrap;gap:13px}.hero-note{display:flex;align-items:center;gap:10px;color:#d2e1ef;font-size:12px;margin-top:20px}.hero-note:before{content:'✓';display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(54,168,82,.2);color:#9de4ae;font-weight:900}
+    
+    /* Bloco de destaque logo abaixo do banner principal */
+    .connecta-showcase{background:#fff;padding:18px 0 0}
+    .showcase-services{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:14px}
+    .showcase-service{min-height:112px;display:flex;align-items:flex-start;gap:13px;padding:18px 16px;background:#f7fafd;border:1px solid #e7eef5;border-radius:17px;box-shadow:0 7px 20px rgba(9,43,85,.045)}
+    .showcase-service-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;color:var(--green2);font-size:25px;line-height:1}
+    .showcase-service h3{font:800 14px/1.2 Manrope,sans-serif;color:var(--navy);margin:2px 0 7px}
+    .showcase-service p{font-size:11px;line-height:1.45;color:var(--muted);margin:0}
+    .showcase-feature{display:grid;grid-template-columns:1.35fr 1fr;min-height:218px;overflow:hidden;background:var(--navy);border-radius:0;box-shadow:0 12px 30px rgba(9,43,85,.10)}
+    .showcase-feature-image{min-height:218px;background:#dceaf5 url('assets/connecta-showcase-equipamentos.png') center 52%/cover no-repeat}
+    .showcase-feature-copy{display:flex;align-items:center;gap:24px;padding:32px clamp(24px,4vw,58px);color:#fff;background:linear-gradient(120deg,#082b83,#002080)}
+    .showcase-cloud{font-size:48px;line-height:1;color:#d7f1ff;flex:0 0 auto}
+    .showcase-feature-copy h2{font:800 clamp(24px,2.5vw,34px)/1.12 Manrope,sans-serif;margin:0 0 10px;letter-spacing:-.8px}
+    .showcase-feature-copy h2 span{color:#42c653}
+    .showcase-feature-copy p{font-size:13px;line-height:1.65;color:#e0eafa;margin:0;max-width:440px}
+    .showcase-benefits{display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:16px 0 18px}
+    .showcase-benefit{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 13px;border-right:1px solid #dce5ed;color:var(--navy);font-size:11px;font-weight:800;line-height:1.35;text-align:left}
+    .showcase-benefit:last-child{border-right:0}
+    .showcase-benefit span{font-size:23px;color:var(--green2);font-weight:400;flex:0 0 auto}
 
-<script type="application/ld+json">
+    .showcase-service-icon svg,.showcase-benefit svg{width:100%;height:100%;display:block;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+    .showcase-service-icon{width:34px;height:34px;flex:0 0 34px;display:block;color:var(--green2);font-size:0;line-height:1}
+    .showcase-benefit>span{width:29px;height:29px;display:block;flex:0 0 29px;color:var(--green2);font-size:0}
+    @media(max-width:700px){.showcase-service-icon{width:27px;height:27px;flex-basis:27px}.showcase-benefit>span{width:25px;height:25px;flex-basis:25px}}
+
+    @media(max-width:1050px){
+      .showcase-services{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .showcase-service{min-height:100px}
+      .showcase-feature{grid-template-columns:1.1fr 1fr}
+      .showcase-benefit{padding-inline:8px;font-size:10px}
+    }
+    @media(max-width:700px){
+      .connecta-showcase{padding-top:12px}
+      .showcase-services{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:10px}
+      .showcase-service{min-height:96px;padding:13px 11px;gap:9px;border-radius:13px}
+      .showcase-service-icon{width:27px;height:27px;flex-basis:27px;font-size:21px}
+      .showcase-service h3{font-size:12px;margin-bottom:5px}
+      .showcase-service p{font-size:10px}
+      .showcase-feature{grid-template-columns:1fr}
+      .showcase-feature-image{min-height:190px;background-position:center 54%}
+      .showcase-feature-copy{padding:23px 22px;gap:16px}
+      .showcase-cloud{font-size:38px}
+      .showcase-feature-copy h2{font-size:25px}
+      .showcase-feature-copy p{font-size:12px}
+      .showcase-benefits{grid-template-columns:repeat(2,1fr);padding:12px 0;gap:0}
+      .showcase-benefit{justify-content:flex-start;padding:11px 8px;border-right:0;border-bottom:1px solid #e3eaf0}
+      .showcase-benefit:nth-last-child(-n+1){border-bottom:0}
+    }
+    @media(max-width:380px){
+      .showcase-services{grid-template-columns:1fr}
+      .showcase-service{min-height:auto}
+    }
+
+    .trust-strip{background:#fff;border-bottom:1px solid var(--line)}.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);padding:23px 0;gap:18px}.trust-item{display:flex;align-items:center;gap:13px;padding:6px 18px;border-right:1px solid var(--line)}.trust-item:last-child{border:0}.trust-icon{width:42px;height:42px;border-radius:14px;background:#eaf5ee;color:var(--green2);display:grid;place-items:center;font-size:20px;flex:0 0 auto}.trust-item strong{display:block;color:var(--navy);font-size:13px}.trust-item small{display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.4}
+    .intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:58px;align-items:center}.intro-image{position:relative}.intro-image img{width:100%;height:440px;object-fit:cover;border-radius:26px;box-shadow:var(--shadow)}.image-caption{position:absolute;left:20px;bottom:20px;right:20px;background:rgba(9,43,85,.9);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:17px 20px;color:#fff}.image-caption strong{display:block;font:800 18px Manrope}.image-caption span{display:block;color:#d7e4f0;font-size:12px;margin-top:5px}.intro-copy h2{font:800 clamp(30px,3.5vw,43px)/1.1 Manrope;color:var(--navy);letter-spacing:-1.5px;margin:16px 0}.intro-copy p{color:var(--muted);font-size:15px;line-height:1.8}.check-list{display:grid;gap:13px;list-style:none;padding:0;margin:25px 0 28px}.check-list li{display:flex;gap:11px;align-items:flex-start;color:#2a4059;font-size:14px;font-weight:600}.check-list li:before{content:'✓';width:22px;height:22px;flex:0 0 22px;border-radius:50%;display:grid;place-items:center;background:#e7f5eb;color:var(--green2);font-weight:900}
+    .solutions-section{background:var(--pale)}.solutions-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.solution-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:27px;box-shadow:0 7px 24px rgba(9,43,85,.035);transition:.22s}.solution-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c8d9e9}.solution-icon{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:#eaf5ee;color:var(--green2);font-size:25px;margin-bottom:20px}.solution-card h3{font:800 19px Manrope;color:var(--navy);margin:0 0 10px}.solution-card p{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 18px}.solution-card a{color:var(--green2);font-size:13px;font-weight:800}
+    .pacs-band{display:grid;grid-template-columns:1.05fr .95fr;background:var(--navy);border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}.pacs-photo{min-height:360px;background:url('assets/fluxo-radiologia.png') center/cover}.pacs-copy{padding:50px;display:flex;flex-direction:column;justify-content:center;color:#fff}.pacs-copy .eyebrow{color:#42c653}.pacs-copy h2{font:800 clamp(28px,3vw,39px)/1.12 Manrope;letter-spacing:-1.2px;margin:16px 0}.pacs-copy p{color:#dce7f2;font-size:14px;line-height:1.75;margin:0 0 22px}.pacs-points{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 25px}.pacs-points span{font-size:12px;color:#e6eef6}.pacs-points span:before{content:'✓';color:#42c653;margin-right:8px;font-weight:900}
+    .equipment-section{background:#fff}.equipment-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.equipment-card{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 8px 25px rgba(9,43,85,.05);transition:.2s}.equipment-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.equipment-card img{width:100%;height:205px;object-fit:cover;background:#eaf0f5}.equipment-body{padding:20px}.equipment-body h3{font:800 18px Manrope;color:var(--navy);margin:0 0 8px}.equipment-body p{font-size:13px;line-height:1.65;color:var(--muted);margin:0 0 16px}.equipment-body a{font-size:13px;font-weight:800;color:var(--green2)}.equipment-note{margin-top:24px;padding:18px 20px;background:#f1f7fb;border-radius:14px;color:#52657b;font-size:12px;line-height:1.6}
+    .process-section{background:linear-gradient(135deg,#f4f8fb,#edf5f3)}.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.process-step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}.step-num{font:800 30px Manrope;color:#a9c5d9}.process-step h3{font:800 16px Manrope;color:var(--navy);margin:10px 0}.process-step p{font-size:12px;line-height:1.65;color:var(--muted);margin:0}
+    .about-section{background:#fff}.about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:center}.about-photo img{width:100%;height:390px;object-fit:cover;border-radius:26px;box-shadow:var(--shadow)}.about-copy h2{font:800 clamp(30px,3.4vw,42px)/1.1 Manrope;color:var(--navy);letter-spacing:-1.3px;margin:15px 0}.about-copy p{color:var(--muted);font-size:14px;line-height:1.8}
+    .faq-section{background:var(--pale)}.faq-list{max-width:850px;margin:auto;display:grid;gap:12px}.faq-item{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden}.faq-item summary{cursor:pointer;list-style:none;padding:19px 22px;font-weight:800;color:var(--navy);font-size:14px;display:flex;justify-content:space-between;gap:18px}.faq-item summary::-webkit-details-marker{display:none}.faq-item summary:after{content:'+';color:var(--green2);font-size:20px;line-height:1}.faq-item[open] summary:after{content:'−'}.faq-item p{padding:0 22px 20px;margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+    .cta-band{padding:65px 0;background:linear-gradient(110deg,#002080,#154c7c);color:#fff}.cta-inner{display:flex;justify-content:space-between;align-items:center;gap:30px}.cta-inner h2{font:800 clamp(26px,3vw,38px)/1.12 Manrope;margin:0 0 10px;letter-spacing:-1px}.cta-inner p{color:#d8e6f2;margin:0;font-size:14px;line-height:1.6}
+    .contact-section{background:#f4f8fb}.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:stretch}.contact-panel{background:var(--navy);color:#fff;border-radius:22px;padding:32px}.contact-panel h2{font:800 29px Manrope;margin:12px 0}.contact-panel>p{color:#d7e4f0;font-size:13px;line-height:1.7}.contact-detail{display:flex;gap:13px;align-items:flex-start;margin-top:22px}.contact-detail b{display:block;font-size:13px}.contact-detail span{display:block;color:#d4e1ed;font-size:12px;line-height:1.6;margin-top:4px}.contact-form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:32px;box-shadow:0 10px 28px rgba(9,43,85,.05)}.contact-form h3{font:800 22px Manrope;color:var(--navy);margin:0 0 8px}.contact-form>p{color:var(--muted);font-size:12px;margin:0 0 22px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:800;color:#344b65}.field input,.field select,.field textarea{width:100%;border:1px solid #d9e3ed;border-radius:10px;padding:12px 13px;color:var(--ink);background:#fff;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(23,105,170,.1)}.field textarea{min-height:110px;resize:vertical}.consent{display:flex;gap:9px;align-items:flex-start;color:var(--muted);font-size:11px;line-height:1.5;margin:16px 0}.consent input{margin-top:2px}.form-status{display:none;margin-top:12px;padding:12px;border-radius:10px;background:#eaf5ee;color:#216c37;font-size:12px;line-height:1.5}
+    footer{background:#00164f;color:#d6e2ee;padding:50px 0 24px}.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:35px}.footer-brand img{width:180px;max-height:65px;object-fit:contain;filter:brightness(0) invert(1);margin-bottom:14px}.footer-brand p{max-width:280px;color:#b9c9d9;font-size:12px;line-height:1.7}.footer-col h4{font:800 13px Manrope;color:#fff;margin:0 0 15px}.footer-links{display:grid;gap:9px}.footer-links a,.footer-links span{font-size:12px;color:#bdccda;line-height:1.5}.footer-links a:hover{color:#42c653}.copyright{border-top:1px solid rgba(255,255,255,.13);margin-top:34px;padding-top:18px;display:flex;justify-content:space-between;gap:20px;color:#8fa4b9;font-size:11px}
+    .wa-launch{position:fixed;right:22px;bottom:22px;z-index:100;background:#20a653;color:#fff;border:0;border-radius:999px;padding:14px 19px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;box-shadow:0 10px 28px rgba(18,125,58,.32);cursor:pointer}.wa-launch:hover{background:#168b45}.wa-panel{position:fixed;right:22px;bottom:84px;width:340px;max-width:calc(100vw - 28px);z-index:101;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 55px rgba(5,30,60,.22);overflow:hidden}.wa-panel[hidden]{display:none}.wa-head{background:var(--navy);color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:flex-start}.wa-head strong{font:800 16px Manrope}.wa-head small{display:block;color:#d5e3ef;font-size:11px;margin-top:5px}.wa-close{border:0;background:transparent;color:#fff;font-size:21px;cursor:pointer}.wa-list{padding:8px}.wa-item{display:flex;align-items:center;gap:13px;padding:13px 12px;border-radius:12px;border-bottom:1px solid #edf1f5}.wa-item:last-child{border:0}.wa-symbol{width:40px;height:40px;border-radius:50%;background:#e6f6ec;color:#168b45;display:grid;place-items:center;font-size:19px;flex:0 0 auto}.wa-info{flex:1;min-width:0}.wa-info strong{display:block;color:var(--navy);font-size:13px}.wa-info small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.wa-item a{font-size:11px;font-weight:800;color:#168b45;white-space:nowrap}.wa-item.disabled{opacity:.65}.wa-item.disabled .wa-info small{color:#a36b1c}.wa-item.disabled a{color:#9a7a48;pointer-events:none}
+    @media(max-width:1050px){.nav-links{gap:13px}.nav-links a{font-size:12px}.brand img{width:165px}.nav-actions .btn{padding:11px 14px;font-size:12px}.trust-grid{grid-template-columns:repeat(2,1fr)}.trust-item:nth-child(2){border:0}.solutions-grid{grid-template-columns:repeat(2,1fr)}.equipment-grid{grid-template-columns:repeat(2,1fr)}.process-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:760px){.container{width:min(100% - 32px,var(--max))}header{height:72px}.brand img{width:155px;max-height:54px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;padding:16px 24px 22px;border-bottom:1px solid var(--line);box-shadow:0 16px 25px rgba(9,43,85,.12);align-items:stretch;flex-direction:column;gap:0}.nav-links.open{display:flex}.nav-links a{padding:13px 0;border-bottom:1px solid #edf1f5;font-size:14px}.nav-actions .client-link{display:none}.nav-actions .btn{display:none}.hero{min-height:0;background-position:63% center}.hero:before{background:linear-gradient(90deg,rgba(5,27,54,.96),rgba(5,35,68,.78))}.hero-content{padding:48px 0 52px}.hero h1{font-size:clamp(32px,8vw,44px);letter-spacing:-1.4px;margin:14px 0}.hero p{font-size:14px;line-height:1.55;margin-bottom:20px}.hero-note{margin-top:18px}.trust-grid{grid-template-columns:1fr 1fr;padding:15px 0}.trust-item{padding:8px 4px;border:0}.trust-item strong{font-size:11px}.trust-item small{font-size:10px}.section{padding:65px 0}.intro-grid,.about-grid{grid-template-columns:1fr;gap:30px}.intro-image img{height:300px}.intro-copy h2,.about-copy h2{font-size:32px}.solutions-grid{grid-template-columns:1fr}.pacs-band{grid-template-columns:1fr}.pacs-photo{min-height:220px}.pacs-copy{padding:30px 25px}.equipment-grid{grid-template-columns:1fr 1fr;gap:12px}.equipment-card img{height:145px}.equipment-body{padding:15px}.equipment-body h3{font-size:15px}.equipment-body p{font-size:11px}.process-grid{grid-template-columns:1fr 1fr}.about-photo img{height:290px}.cta-inner{display:block}.cta-inner .btn{margin-top:22px}.contact-grid{grid-template-columns:1fr}.contact-panel,.contact-form{padding:25px}.footer-grid{grid-template-columns:1fr 1fr;gap:25px}.copyright{display:block;line-height:1.8}.wa-launch{right:14px;bottom:14px;padding:13px 16px}.wa-panel{right:14px;bottom:76px}}
+    @media(max-width:420px){.hero-actions .btn{width:100%}.trust-grid{grid-template-columns:1fr 1fr}.trust-icon{width:35px;height:35px}.equipment-grid{grid-template-columns:1fr}.equipment-card img{height:190px}.process-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.footer-grid{grid-template-columns:1fr}.wa-panel{width:calc(100vw - 28px)}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+    /* Contato: distribuir melhor as informações no painel azul */
+    @media (min-width: 901px) {
+      .contact-grid { align-items: stretch; }
+      .contact-panel {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 0;
+        min-height: 100%;
+        padding: 32px;
+      }
+      .contact-panel > .eyebrow { margin-bottom: 2px; }
+      .contact-panel h2 { margin: 10px 0 12px; }
+      .contact-panel > p {
+        margin: 0 0 18px;
+        max-width: 48ch;
+      }
+      .contact-panel .contact-detail {
+        flex: 1 1 0;
+        min-height: 58px;
+        margin-top: 0;
+        padding: 11px 0;
+        align-items: center;
+        border-top: 1px solid rgba(220, 237, 255, .16);
+      }
+      .contact-panel .contact-detail > span:first-child {
+        flex: 0 0 18px;
+        margin-top: 0;
+        color: #8fd5ff;
+        text-align: center;
+      }
+      .contact-panel .contact-detail div { min-width: 0; }
+      .contact-panel .contact-detail b { font-size: 13px; }
+      .contact-panel .contact-detail div > span {
+        margin-top: 5px;
+        overflow-wrap: anywhere;
+      }
+    }
+    @media (max-width: 900px) {
+      .contact-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .contact-panel .contact-detail {
+        margin-top: 15px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(220, 237, 255, .14);
+      }
+    }
+
+/* Ícone WhatsApp */
+.wa-symbol {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 50%;
+    background: #e9f9ef;
+    color: #25D366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wa-icon {
+    width: 25px;
+    height: 25px;
+    display: block;
+    fill: currentColor;
+}
+
+/* Botão conversar */
+.wa-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: #25D366;
+    color: #ffffff !important;
+    padding: 9px 14px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: .2s ease;
+}
+
+.wa-button .wa-icon {
+    width: 17px;
+    height: 17px;
+    fill: #ffffff;
+}
+
+.wa-button:hover {
+    background: #128C4A;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .wa-item {
+        gap: 9px;
+    }
+
+    .wa-symbol {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+    }
+
+    .wa-button {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+}
+
+  </style>
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -317,12 +228,16 @@ a { overflow-wrap: anywhere; }
       "@id": "https://grupoconnecta.com.br/#organization",
       "name": "Connecta Soluções",
       "url": "https://grupoconnecta.com.br/",
-      "logo": "https://grupoconnecta.com.br/assets/connecta-logo.webp",
-      "description": "A Connecta Soluções integra telerradiologia, emissão de laudos médicos, plataforma PACS/RIS em nuvem e locação de equipamentos para clínicas, hospitais e centros de diagnóstico por imagem.",
-      "telephone": "+55 61 99323-5667",
-      "sameAs": [
-        "https://www.instagram.com/connecta.solucoes_/"
-      ],
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://grupoconnecta.com.br/assets/connecta-logo.webp",
+        "width": 2048,
+        "height": 682
+      },
+      "image": "https://grupoconnecta.com.br/assets/hero-radiologia.png",
+      "email": "comercial@grupoconnecta.com.br",
+      "telephone": ["+55 61 99323-5667", "+55 31 97501-6513"],
+      "sameAs": ["https://www.instagram.com/connecta.solucoes_/"],
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Comércio 118, Bloco Q, nº 308, Asa Sul",
@@ -333,7 +248,8 @@ a { overflow-wrap: anywhere; }
       "areaServed": {
         "@type": "Country",
         "name": "Brasil"
-      }
+      },
+      "description": "Soluções em telerradiologia, laudos médicos, plataforma PACS/RIS e locação de equipamentos para diagnóstico por imagem."
     },
     {
       "@type": "WebSite",
@@ -341,391 +257,548 @@ a { overflow-wrap: anywhere; }
       "url": "https://grupoconnecta.com.br/",
       "name": "Connecta Soluções",
       "inLanguage": "pt-BR",
-      "publisher": {
-        "@id": "https://grupoconnecta.com.br/#organization"
-      }
+      "publisher": {"@id": "https://grupoconnecta.com.br/#organization"}
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://grupoconnecta.com.br/#webpage",
+      "url": "https://grupoconnecta.com.br/",
+      "name": "Telerradiologia, PACS/RIS e Locação de Equipamentos | Connecta Soluções",
+      "description": "Telerradiologia, laudos médicos, PACS/RIS e locação de equipamentos para diagnóstico por imagem.",
+      "inLanguage": "pt-BR",
+      "isPartOf": {"@id": "https://grupoconnecta.com.br/#website"},
+      "about": {"@id": "https://grupoconnecta.com.br/#organization"},
+      "primaryImageOfPage": "https://grupoconnecta.com.br/assets/hero-radiologia.png"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://grupoconnecta.com.br/#telerradiologia",
+      "name": "Telerradiologia e laudos médicos",
+      "serviceType": "Interpretação de exames de diagnóstico por imagem e emissão de laudos",
+      "provider": {"@id": "https://grupoconnecta.com.br/#organization"},
+      "areaServed": {"@type": "Country", "name": "Brasil"}
+    },
+    {
+      "@type": "Service",
+      "@id": "https://grupoconnecta.com.br/#pacs-ris",
+      "name": "Plataforma PACS / RIS",
+      "serviceType": "Gestão, armazenamento, visualização e distribuição de imagens e informações radiológicas",
+      "provider": {"@id": "https://grupoconnecta.com.br/#organization"},
+      "areaServed": {"@type": "Country", "name": "Brasil"}
+    },
+    {
+      "@type": "Service",
+      "@id": "https://grupoconnecta.com.br/#locacao-equipamentos",
+      "name": "Locação de equipamentos para diagnóstico por imagem",
+      "serviceType": "Locação de equipamentos de tomografia, ressonância magnética, mamografia, raio-X, ultrassonografia, CR e DR, conforme disponibilidade e projeto",
+      "provider": {"@id": "https://grupoconnecta.com.br/#organization"},
+      "areaServed": {"@type": "Country", "name": "Brasil"}
+    },
+    {
+      "@type": "Service",
+      "@id": "https://grupoconnecta.com.br/#suporte-operacional",
+      "name": "Suporte técnico e consultoria operacional",
+      "serviceType": "Apoio técnico e operacional relacionado aos serviços e soluções apresentados pela Connecta",
+      "provider": {"@id": "https://grupoconnecta.com.br/#organization"},
+      "areaServed": {"@type": "Country", "name": "Brasil"}
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://grupoconnecta.com.br/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quais serviços a Connecta oferece?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Connecta apresenta soluções em telerradiologia, serviços de laudos médicos, plataforma PACS/RIS, locação de equipamentos para diagnóstico por imagem e apoio técnico e operacional."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quais equipamentos podem ser consultados para locação?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "É possível consultar opções para tomografia, ressonância magnética, mamografia, raio-X, ultrassonografia, CR, DR e impressão. Modelos e disponibilidade devem ser confirmados com a equipe comercial."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A plataforma PACS/RIS pode ser integrada a outros sistemas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As possibilidades de integração dependem dos sistemas envolvidos, dos padrões utilizados e dos requisitos técnicos da instituição. Entre em contato para uma avaliação do cenário."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como solicitar uma proposta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Preencha o formulário de contato ou selecione o setor no botão de WhatsApp. Informe a modalidade de interesse e os dados da instituição para facilitar o direcionamento."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A Connecta atende instituições fora de Brasília?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O portal apresenta atuação e atendimento a instituições em diferentes regiões do Brasil. A viabilidade e as condições de cada projeto são avaliadas individualmente."
+          }
+        }
+      ]
     }
   ]
 }
 </script>
+
+<style id="connecta-nav-buttons-update">
+/* Botões compactos e proporcionais no cabeçalho */
+.nav-actions .client-link,.nav-actions > .btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:0 0 154px;width:154px;min-width:154px;height:40px;min-height:40px;padding:0 11px!important;font-size:11.5px;line-height:1.1;text-align:center;white-space:nowrap}
+.nav-actions .client-link{background:#0B4F8A;color:#fff;border:1px solid #0B4F8A;border-radius:999px;font-weight:800;box-shadow:0 6px 15px rgba(11,79,138,.15);transition:background .2s ease,transform .2s ease,box-shadow .2s ease}
+.nav-actions .client-link:hover{background:#083B69;border-color:#083B69;color:#fff;transform:translateY(-1px);box-shadow:0 8px 18px rgba(11,79,138,.2)}
+.nav-actions > .btn{min-height:40px;border-radius:999px;padding:0 11px!important}
+.mobile-nav-actions{display:none}
+@media(max-width:1120px) and (min-width:761px){.nav-actions .client-link,.nav-actions > .btn{flex-basis:132px;width:132px;min-width:132px;height:37px;min-height:37px;padding:0 8px!important;font-size:10.5px}}
+@media(max-width:760px){.nav-actions .client-link,.nav-actions > .btn{display:none!important}.mobile-nav-actions{display:flex;gap:9px;padding-top:15px;margin-top:8px}.mobile-nav-actions a{box-sizing:border-box;flex:1 1 0;min-width:0;min-height:38px;padding:9px 7px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-size:10.5px;line-height:1.15;font-weight:800;text-align:center;white-space:nowrap}.mobile-nav-actions .mobile-client{color:#fff;background:#0B4F8A;border:1px solid #0B4F8A}.mobile-nav-actions .mobile-proposal{color:#fff;background:var(--green);border:1px solid var(--green)}}
+@media(max-width:360px){.mobile-nav-actions{gap:6px}.mobile-nav-actions a{font-size:9.5px;padding-inline:4px}}
+
+    /* Seção de contato redesenhada conforme referência visual enviada */
+    .contact-section{background:#f4f7f5}
+    .contact-grid-reference{grid-template-columns:.86fr 1.14fr;gap:28px;align-items:stretch}
+    .contact-panel-reference{background:linear-gradient(145deg,#082b83 0%,#064493 100%);border-radius:19px;padding:30px 26px;display:flex;flex-direction:column;min-height:100%;box-shadow:0 12px 28px rgba(6,39,105,.12)}
+    .contact-kicker{display:flex;align-items:center;gap:9px;color:#55d36c;font-size:10px;font-weight:900;letter-spacing:2px;margin:0 0 16px}
+    .contact-kicker i{display:block;width:19px;height:1px;background:#55d36c}
+    .contact-panel-reference h2{font:800 clamp(24px,2.2vw,31px)/1.12 Manrope,sans-serif;color:#fff;letter-spacing:-.7px;margin:0 0 20px}
+    .contact-panel-reference .contact-intro{color:#e3ebfa;font-size:12px;line-height:1.65;margin:0 0 20px;max-width:48ch}
+    .contact-reference-list{display:grid;gap:15px}
+    .contact-reference-item{display:flex;align-items:center;gap:11px;min-width:0}
+    .contact-round-icon{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#fff;color:#0a347f;display:grid;place-items:center}
+    .contact-round-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .contact-round-icon svg .icon-fill{fill:currentColor;stroke:none}
+    .contact-reference-item b{display:block;color:#fff;font-size:11px;font-weight:800;line-height:1.35;margin-bottom:4px}
+    .contact-reference-item div>span,.contact-reference-item a{display:block;color:#e2ebf8;font-size:10px;line-height:1.5;text-decoration:none;overflow-wrap:anywhere}
+    .contact-reference-item a:hover{text-decoration:underline;color:#fff}
+    .contact-whatsapp-row{align-items:center}
+    .contact-whatsapp-numbers{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;min-width:0}
+    .contact-panel-footer{border-top:1px solid rgba(255,255,255,.2);margin-top:auto;padding-top:15px;display:grid;gap:3px;color:#e4edfa}
+    .contact-panel-footer b{font-size:11px;color:#fff}
+    .contact-panel-footer span,.contact-panel-footer a{font-size:10px;line-height:1.5;color:#e1eafa;text-decoration:none}
+    .contact-panel-footer a{margin-top:3px;color:#8ee39b}
+    .contact-form-reference{padding:28px 30px;border-radius:19px;display:flex;flex-direction:column}
+    .contact-form-reference h3{font:800 20px/1.2 Manrope,sans-serif;color:#082b83;margin:0 0 8px}
+    .contact-form-reference>p{font-size:10px;line-height:1.5;margin:0 0 20px;color:#697789}
+    .contact-form-reference .form-grid{gap:13px 12px}
+    .contact-form-reference .field{gap:6px}
+    .contact-form-reference .field label{font-size:10px;color:#243b56}
+    .contact-form-reference .field input,.contact-form-reference .field select{height:36px;padding:8px 11px;border-radius:9px;font-size:11px}
+    .contact-form-reference .field textarea{min-height:94px;padding:10px 11px;border-radius:9px;font-size:11px}
+    .contact-form-reference .consent{font-size:9px;line-height:1.5;margin:13px 0}
+    .contact-form-reference .btn{align-self:flex-start;min-height:36px;padding:10px 18px;border-radius:999px;font-size:11px}
+    @media(max-width:900px){
+      .contact-grid-reference{grid-template-columns:1fr 1fr;gap:16px}
+      .contact-panel-reference,.contact-form-reference{padding:23px 20px}
+      .contact-whatsapp-numbers{grid-template-columns:1fr;gap:7px}
+    }
+    @media(max-width:760px){
+      .contact-grid-reference{grid-template-columns:1fr;gap:15px}
+      .contact-panel-reference{min-height:auto;padding:25px 22px}
+      .contact-panel-reference h2{font-size:27px}
+      .contact-reference-list{gap:17px}
+      .contact-whatsapp-numbers{grid-template-columns:1fr 1fr;gap:10px}
+      .contact-panel-footer{margin-top:20px}
+      .contact-form-reference{padding:24px 20px}
+      .contact-form-reference .form-grid{grid-template-columns:1fr 1fr}
+      .contact-form-reference .field.full{grid-column:1/-1}
+    }
+    @media(max-width:420px){
+      .contact-whatsapp-numbers{grid-template-columns:1fr;gap:8px}
+      .contact-form-reference .form-grid{grid-template-columns:1fr}
+      .contact-form-reference .field.full{grid-column:auto}
+    }
+
+
+    /* Acabamento do destaque PACS em Nuvem conforme referência enviada */
+    .showcase-feature{grid-template-columns:57% 43%;min-height:224px;border-radius:14px;position:relative}
+    .showcase-feature-image{min-height:224px;position:relative;background-position:center 52%;background-size:cover}
+    .showcase-feature-image:after{content:"";position:absolute;z-index:2;right:-17px;top:-8%;height:116%;width:34px;border-right:6px solid #19a94b;border-radius:50%;pointer-events:none}
+    .showcase-feature-copy{position:relative;z-index:1;gap:26px;padding:28px clamp(24px,4vw,58px) 28px 46px;background:linear-gradient(110deg,#082b83 0%,#06277d 100%)}
+    .showcase-cloud{width:76px;height:68px;flex:0 0 76px;color:#fff;display:block}
+    .showcase-cloud svg{width:100%;height:100%;display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+    .showcase-feature-copy h2{font-size:clamp(24px,2.3vw,32px)}
+    .showcase-feature-copy p{max-width:390px;font-size:13px;line-height:1.55}
+    @media(max-width:1050px){
+      .showcase-feature{grid-template-columns:54% 46%}
+      .showcase-feature-copy{gap:18px;padding-left:36px}
+      .showcase-cloud{width:64px;height:58px;flex-basis:64px}
+    }
+    @media(max-width:700px){
+      .showcase-feature{grid-template-columns:1fr;border-radius:13px}
+      .showcase-feature-image{min-height:190px}
+      .showcase-feature-image:after{display:none}
+      .showcase-feature-copy{padding:22px 22px;gap:16px}
+      .showcase-cloud{width:52px;height:48px;flex-basis:52px}
+    }
+
+</style>
+
 </head>
 <body>
 <header>
   <div class="container nav">
-    <a class="brand" href="#inicio" aria-label="Connecta Soluções - início">
-      <img class="brand-logo" src="assets/connecta-logo.webp" alt="Connecta Soluções">
-    </a>
-    <nav id="menu">
-      <a href="#inicio">Início</a><a href="#sobre">Sobre a Connecta</a>
-      <a href="#solucoes">Soluções⌄</a><a href="#equipamentos">Equipamentos⌄</a>
-      <a href="#proposta">Proposta</a><a href="#contato">Contato</a>
+    <a class="brand" href="#inicio" aria-label="Connecta Soluções - início"><img src="assets/connecta-logo.webp" alt="Connecta Soluções" width="190" height="63" decoding="async"></a>
+    <nav class="nav-links" id="siteNav" aria-label="Navegação principal">
+      <a href="#inicio">Início</a><a href="#sobre">A Connecta</a><a href="#solucoes">Soluções</a><a href="#pacs">PACS/RIS</a><a href="#equipamentos">Equipamentos</a><a href="#contato">Contato</a>
+      <div class="mobile-nav-actions">
+        <a class="mobile-client" href="https://laudo.grupoconnecta.com.br/" target="_blank" rel="noopener noreferrer">▣ Área do Cliente</a>
+        <a class="mobile-proposal" href="#contato">Solicitar proposta →</a>
+      </div>
     </nav>
-    <div class="header-actions">
-      <a class="btn btn-contact" href="https://wa.me/5561993235667?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20a%20Connecta." target="_blank" rel="noopener" aria-label="Fale Conosco pelo WhatsApp"><svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L.05 24l6.3-1.65a11.9 11.9 0 0 0 5.7 1.45h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.44-8.42ZM12.06 21.8a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.38a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.45-9.9 9.91-9.9 2.65 0 5.14 1.03 7.01 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.9-9.92 9.9Zm5.43-7.41c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.8-1.49-1.78-1.66-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.5 1.7.64.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg> Fale Conosco</a>
-      <!-- Altere o caminho abaixo para a URL oficial do portal do cliente quando disponível. -->
-      <a class="btn btn-client" href="https://laudo.grupoconnecta.com.br/" target="_blank" rel="noopener">▣ &nbsp;Área do Cliente</a>
-    </div>
-    <button class="menu-toggle" aria-label="Abrir menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    <div class="nav-actions"><a class="client-link" href="https://laudo.grupoconnecta.com.br/" target="_blank" rel="noopener noreferrer">▣ Área do Cliente</a><a class="btn" href="#contato">Solicitar proposta&nbsp; →</a><button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button></div>
   </div>
 </header>
-
 <main>
-  <section class="hero" id="inicio">
+  <section class="hero" id="inicio" aria-label="Apresentação da Connecta Soluções">
     <div class="container"><div class="hero-content">
-      <div class="eyebrow">Tecnologia • Saúde • Precisão</div>
-      <h1>Soluções Integradas em Diagnóstico por Imagem e <span>Telerradiologia</span></h1>
-      <p>Tecnologia, especialistas e estrutura completa para clínicas, hospitais e redes de saúde, com agilidade, segurança e qualidade nos laudos.</p>
-      <div class="hero-actions">
-        <a class="btn" href="https://wa.me/5561993235667?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20uma%20proposta%20da%20Connecta." target="_blank" rel="noopener" aria-label="Solicitar proposta pelo WhatsApp"><svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L.05 24l6.3-1.65a11.9 11.9 0 0 0 5.7 1.45h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.44-8.42ZM12.06 21.8a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.38a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.45-9.9 9.91-9.9 2.65 0 5.14 1.03 7.01 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.9-9.92 9.9Zm5.43-7.41c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.8-1.49-1.78-1.66-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.5 1.7.64.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg> Solicitar Proposta</a>
-        <a class="btn btn-outline" href="#solucoes">▷ &nbsp;Conheça nossas soluções</a>
-      </div>
+      <span class="eyebrow">Tecnologia • Saúde • Precisão</span>
+      <h1>Conectando tecnologia e cuidado ao <span>diagnóstico por imagem.</span></h1>
+      <p>Soluções integradas em telerradiologia, laudos médicos, plataforma PACS/RIS e locação de equipamentos para clínicas, hospitais e centros de diagnóstico.</p>
+      <div class="hero-actions"><a class="btn" href="#contato">Solicitar uma proposta&nbsp; →</a><a class="btn btn-outline" href="#solucoes">Conheça nossas soluções</a></div>
+      <div class="hero-note">Atendimento a instituições de saúde em todo o Brasil.</div>
     </div></div>
   </section>
-
-  <section class="quick-services">
-    <div class="container service-grid">
-      <article class="service-card"><div class="service-icon"><svg viewBox="0 0 48 48"><rect x="5" y="7" width="38" height="27" rx="3"/><path d="M17 42h14M24 34v8"/></svg></div><div><h3>Telerradiologia</h3><p>Laudos emitidos por radiologistas especialistas.</p></div></article>
-      <article class="service-card"><div class="service-icon"><svg viewBox="0 0 48 48"><path d="m24 4 19 10-19 10L5 14 24 4Z"/><path d="m5 24 19 10 19-10M5 34l19 10 19-10"/></svg></div><div><h3>PACS / RIS</h3><p>Gestão, armazenamento e distribuição de exames na nuvem.</p></div></article>
-      <article class="service-card"><div class="service-icon"><svg viewBox="0 0 48 48"><path d="M5 39h38M9 39V25a15 15 0 0 1 30 0v14"/><path d="M17 27a7 7 0 0 1 14 0M24 27v12"/></svg></div><div><h3>Locação de Equipamentos</h3><p>Tomografia, Ressonância, Raio-X, Mamografia e Ultrassom.</p></div></article>
-      <article class="service-card"><div class="service-icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="7"/><path d="M24 3v7m0 28v7M3 24h7m28 0h7M9 9l5 5m20 20 5 5M39 9l-5 5M14 34l-5 5"/></svg></div><div><h3>Suporte Técnico</h3><p>Instalação, manutenção e apoio operacional.</p></div></article>
-      <article class="service-card"><div class="service-icon"><svg viewBox="0 0 48 48"><circle cx="17" cy="15" r="6"/><circle cx="32" cy="15" r="6"/><path d="M5 39v-4a10 10 0 0 1 20 0v4M23 39v-4a10 10 0 0 1 20 0v4"/></svg></div><div><h3>Consultoria Operacional</h3><p>Implantação, gestão de processos e otimização do serviço de imagem.</p></div></article>
-    </div>
-  </section>
-
-  <section class="pacs-band">
-    <div class="pacs-photo" role="img" aria-label="Ambiente de diagnóstico por imagem"></div>
-    <div class="pacs-copy">
-      <div class="cloud-icon"><svg viewBox="0 0 100 100"><path d="M26 66H20a17 17 0 0 1-2-34 27 27 0 0 1 51-8 21 21 0 0 1 8 41h-5"/><rect x="35" y="48" width="37" height="13" rx="3"/><rect x="35" y="67" width="37" height="13" rx="3"/><path d="M43 54h2m8 0h2m-12 19h2m8 0h2"/></svg></div>
-      <div><h2>PACS <span>em Nuvem</span></h2><p>Seus exames acessíveis com segurança, integração e compatibilidade com os principais sistemas de imagem.</p></div>
-    </div>
-  </section>
-
-  <section class="benefits">
-    <div class="container benefit-grid">
-      <div class="benefit"><svg viewBox="0 0 40 40"><path d="M20 4 33 9v9c0 9-5 14-13 18C12 32 7 27 7 18V9l13-5Z"/><path d="m13 20 5 5 10-11"/></svg><span>Segurança e<br>Confidencialidade</span></div>
-      <div class="benefit"><svg viewBox="0 0 40 40"><path d="m20 4 16 8-16 8L4 12 20 4Zm-16 16 16 8 16-8M4 28l16 8 16-8"/></svg><span>Integração com<br>sistemas de imagem</span></div>
-      <div class="benefit"><svg viewBox="0 0 40 40"><path d="M5 11h12l4 4h14v18H5z"/><path d="M5 15h30"/></svg><span>Fluxo de laudos<br>estruturado</span></div>
-      <div class="benefit"><svg viewBox="0 0 40 40"><path d="M7 22v-5a13 13 0 0 1 26 0v5M7 20H4v9h7v-9H7Zm26 0h3v9h-7v-9h4ZM29 31c-2 3-5 4-10 4"/></svg><span>Atendimento<br>especializado</span></div>
-      <div class="benefit"><svg viewBox="0 0 40 40"><path d="M20 36s13-13 13-22a13 13 0 0 0-26 0c0 9 13 22 13 22Z"/><circle cx="20" cy="14" r="4"/></svg><span>Atuação nacional<br>para redes e hospitais</span></div>
-    </div>
-  </section>
-
-  <section class="section" id="solucoes">
+  <section class="connecta-showcase" aria-label="Soluções Connecta e PACS em Nuvem">
     <div class="container">
-      <div class="section-head">
-        <div class="eyebrow">Nossas soluções</div>
-        <h2 class="section-title">Tecnologia completa para conectar sua instituição à saúde digital</h2>
-        <p>Plataformas, especialistas e consultoria para simplificar a rotina, ampliar o acesso aos laudos e fortalecer a operação de diagnóstico por imagem.</p>
-      </div>
-      <div class="solutions solutions-expanded">
-        <article class="solution">
-          <div class="solution-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="17" rx="2"/><path d="M12 8V5h8v3M11 16h10M16 12v8M9 28h14"/></svg></div>
-          <h3>Plataforma de Laudos Plugin Play</h3>
-          <p>Implante a solução e comece a laudar ou receber seus laudos hoje mesmo.</p>
-          <a class="text-link" href="#contato">Saiba mais →</a>
+      <div class="showcase-services">
+        <article class="showcase-service">
+          <span class="showcase-service-icon" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="4" width="26" height="19" rx="1.8"/><path d="M16 23v5M11 28h10"/></svg></span>
+          <div><h3>Telerradiologia</h3><p>Laudos emitidos por radiologistas especialistas.</p></div>
         </article>
-        <article class="solution">
-          <div class="solution-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="8" r="5"/><path d="M6 28v-4a10 10 0 0 1 20 0v4M12 18l4 4 4-4M16 22v6"/></svg></div>
-          <h3>Médicos Online 24 Horas</h3>
-          <p>Mantenha uma central de laudos única para diferentes modalidades e especialidades.</p>
-          <a class="text-link" href="#contato">Saiba mais →</a>
+        <article class="showcase-service">
+          <span class="showcase-service-icon" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 2 13 7-13 7L3 9 16 2Z"/><path d="m3 16 13 7 13-7M3 23l13 7 13-7"/></svg></span>
+          <div><h3>PACS / RIS</h3><p>Gestão, armazenamento e distribuição de exames.</p></div>
         </article>
-        <article class="solution">
-          <div class="solution-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="5" y="4" width="22" height="24" rx="2"/><path d="M11 10h10M11 15h10M11 20h7M9 4v-2M23 4v-2"/></svg></div>
-          <h3>Laudos Personalizados</h3>
-          <p>Trabalhe com diferentes empresas sem descaracterizar sua identidade visual.</p>
-          <a class="text-link" href="#contato">Saiba mais →</a>
+        <article class="showcase-service">
+          <span class="showcase-service-icon" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V17a12 12 0 0 1 24 0v11"/><path d="M10 28V17a6 6 0 0 1 12 0v11M2 28h28"/></svg></span>
+          <div><h3>Locação de Equipamentos</h3><p>Tomografia, ressonância, raio-X, mamografia e ultrassom.</p></div>
         </article>
-        <article class="solution">
-          <div class="solution-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 14a5 5 0 0 1 5-5h5l3-3h7a5 5 0 0 1 5 5v11a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Z"/><path d="M3 15h26"/></svg></div>
-          <h3>Armazenamento de Imagens em Cloud</h3>
-          <p>Com 1 milhão de imagens em nuvem, podemos armazenar, transmitir e distribuir online.</p>
-          <a class="text-link" href="#contato">Saiba mais →</a>
+        <article class="showcase-service">
+          <span class="showcase-service-icon" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6"/><path d="M16 1v5M16 26v5M1 16h5M26 16h5M5.4 5.4 9 9M23 23l3.6 3.6M26.6 5.4 23 9M9 23l-3.6 3.6"/></svg></span>
+          <div><h3>Suporte Técnico</h3><p>Instalação, manutenção e apoio operacional.</p></div>
         </article>
-        <article class="solution">
-          <div class="solution-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 4a9 9 0 0 0-5 16c1 1 1 2 1 3h8c0-1 0-2 1-3a9 9 0 0 0-5-16Z"/><path d="M12 27h8M13 30h6M16 9v7l-3 2"/></svg></div>
-          <h3>Solução Adaptável e Modular</h3>
-          <p>Nos diga qual seu problema, nossa equipe de especialista irá entender e lhe ajudar.</p>
-          <a class="text-link" href="#contato">Saiba mais →</a>
-        </article>
-        <article class="solution">
-          <div class="solution-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 10 10 5l6 4-5 6-8-5ZM29 10l-7-5-6 4 5 6 8-5ZM8 16l5 5a3 3 0 0 0 4 0l2-2M12 21l2 2a3 3 0 0 0 4 0l2-2M17 24l1 1a3 3 0 0 0 4-1l4-5M11 14l-2 2a3 3 0 0 0 4 4M21 14l2 2a3 3 0 0 1 0 4"/></svg></div>
-          <h3>Consultoria em Tecnologia</h3>
-          <p>Nosso time de especialistas é capaz de ajudar com as melhores práticas de mercado.</p>
-          <a class="text-link" href="#contato">Saiba mais →</a>
+        <article class="showcase-service">
+          <span class="showcase-service-icon" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="9" r="5"/><circle cx="23" cy="9" r="5"/><path d="M1 28v-4a9 9 0 0 1 18 0v4M13 28v-4a9 9 0 0 1 18 0v4"/></svg></span>
+          <div><h3>Consultoria Operacional</h3><p>Implantação, gestão de processos e otimização.</p></div>
         </article>
       </div>
-    </div>
-  </section>
-
-  <section class="section equipment" id="equipamentos">
-    <div class="container">
-      <div class="section-head"><div class="eyebrow">Equipamentos</div><h2 class="section-title">Tecnologia para diferentes modalidades</h2><p>Soluções em equipamentos para clínicas, hospitais e unidades de diagnóstico por imagem.</p></div>
-      <div class="equipment-grid">
-        <article class="equipment-item"><img src="assets/tc001.jpg" alt="Equipamento de tomografia"><h3>Tomografia Computadorizada</h3></article>
-        <article class="equipment-item"><img src="assets/rm001.jpg"" alt="Equipamento de ressonância magnética"><h3>Ressonância Magnética</h3></article>
-        <article class="equipment-item"><img src="assets/rx001.jpg" alt="Equipamento de raio X"><h3>Raio-X Digital</h3></article>
-        <article class="equipment-item"><img src="assets/us001.jpg" alt="Equipamento de ultrassom"><h3>Ultrassonografia</h3></article>
-        <article class="equipment-item"><img src="assets/mg001.jpg" alt="Ambiente de exames"><h3>Mamografia</h3></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="sobre">
-    <div class="container about-grid">
-      <div class="about-visual" role="img" aria-label="Profissional de saúde em ambiente clínico"></div>
-      <div class="about-copy"><div class="eyebrow">Sobre a Connecta</div><h2>Conectando pessoas, tecnologia e saúde.</h2><p>A Connecta Soluções atua com foco em tecnologia e serviços para diagnóstico por imagem, oferecendo suporte às instituições de saúde na estruturação e evolução de suas operações.</p><p>Nosso propósito é contribuir para processos mais eficientes, conectados e seguros, aproximando recursos tecnológicos e expertise profissional.</p>
-        <ul class="check-list"><li>Soluções integradas para diagnóstico por imagem</li><li>Tecnologia e conectividade para fluxos assistenciais</li><li>Suporte técnico e operacional especializado</li><li>Atendimento a clínicas, hospitais e redes de saúde</li></ul>
-        <a class="btn" href="#contato">Conheça a Connecta</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta" id="proposta"><div class="container cta-inner"><div><h2>Vamos estruturar a melhor solução para sua instituição?</h2><p>Fale com nossa equipe e solicite uma proposta personalizada.</p></div><a class="btn" href="https://wa.me/5561993235667?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20uma%20proposta%20da%20Connecta." target="_blank" rel="noopener" aria-label="Solicitar proposta pelo WhatsApp"><svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L.05 24l6.3-1.65a11.9 11.9 0 0 0 5.7 1.45h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.44-8.42ZM12.06 21.8a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.38a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.45-9.9 9.91-9.9 2.65 0 5.14 1.03 7.01 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.9-9.92 9.9Zm5.43-7.41c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.8-1.49-1.78-1.66-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.5 1.7.64.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg> Solicitar Proposta</a></div></section>
-  <section class="contact-section" id="contato">
-    <div class="container contact-wrap">
-      <div class="contact-intro">
-        <div class="eyebrow">Fale com a Connecta</div>
-        <h2>Estamos prontos para atender você.</h2>
-        <p>Entre em contato com nossa equipe pelos canais abaixo. Será um prazer conhecer sua necessidade e apresentar a melhor solução.</p>
-        <div class="contact-details">
-          <div class="contact-detail">
-            <span class="contact-detail-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg>
-            </span>
-            <div><strong>Localização</strong><span>Comercio 118 Bloco "Q", Asa Sul - Brasília - Distrito Federal Nº 308</span></div>
+      <div class="showcase-feature">
+        <div class="showcase-feature-image" role="img" aria-label="Equipamentos médicos de diagnóstico por imagem em ambiente hospitalar"></div>
+        <div class="showcase-feature-copy">
+          <div class="showcase-cloud" aria-hidden="true">
+            <svg viewBox="0 0 88 72" role="img" aria-label="Ícone de nuvem e servidores">
+              <path d="M23 47H18C9.7 47 3 40.3 3 32s6.7-15 15-15c2.2 0 4.3.5 6.2 1.4C28.1 8.4 37.3 2 48 2c13.1 0 23.8 10.2 24.9 23.1C81 27 87 33.1 87 40.5 87 48.5 80.5 55 72.5 55H23" />
+              <rect x="25" y="42" width="39" height="12" rx="3" />
+              <rect x="25" y="58" width="39" height="12" rx="3" />
+              <path d="M33 48h2m-2 16h2" />
+            </svg>
           </div>
-          <div class="contact-detail">
-            <span class="contact-detail-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.8a15 15 0 0 0 5.7 5.7L16 13l5 2v4c0 1.1-.9 2-2 2C10 21 3 14 3 5c0-1.1.9-2 2-2Z"/></svg>
-            </span>
-            <div><strong>Fale Conosco</strong><a href="https://wa.me/5561993235667" target="_blank" rel="noopener noreferrer" aria-label="Fale com a Connecta pelo WhatsApp">+55 (61) 99323-5667</a></div> 
-			<div><strong>Fale Conosco</strong><a href="https://wa.me/5531975016513" target="_blank" rel="noopener noreferrer" aria-label="Fale com a Connecta pelo WhatsApp">+55 (31) 97501-6513</a></div>
-          </div>
-          <div class="contact-detail">
-            <span class="contact-detail-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
-            </span>
-            <div><strong>Nos Envie um Email</strong><a href="mailto:comercial@grupoconnecta.com.br">comercial@grupoconnecta.com.br</a></div>
-          </div>
-          <div class="contact-detail">
-            <span class="contact-detail-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
-            </span>
-            <div><strong>Instagram</strong><a href="https://www.instagram.com/connecta.solucoes_/" target="_blank" rel="noopener noreferrer">@connecta.solucoes_</a></div>
+          <div>
+            <h2>PACS <span>em Nuvem</span></h2>
+            <p>Seus exames acessíveis com segurança, integração e compatibilidade com os principais sistemas de imagem, conforme a solução contratada.</p>
           </div>
         </div>
-        <div class="contact-note">
-          <strong>Connecta Soluções</strong><br>
-          Diagnóstico por imagem • Telerradiologia • Tecnologia em saúde
-        </div>
       </div>
-      <form class="contact-form" id="connectaContactForm">
+      <div class="showcase-benefits" aria-label="Diferenciais Connecta">
+        <div class="showcase-benefit"><span aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 28 7v8c0 8-5 12-12 15C9 27 4 23 4 15V7l12-5Z"/><path d="m10 16 4 4 8-9"/></svg></span>Segurança e<br>Confidencialidade</div>
+        <div class="showcase-benefit"><span aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 2 13 7-13 7L3 9 16 2Z"/><path d="m3 16 13 7 13-7M3 23l13 7 13-7"/></svg></span>Integração com<br>sistemas de imagem</div>
+        <div class="showcase-benefit"><span aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8h10l3 4h13v16H3z"/><path d="M3 8V5h10l3 4"/></svg></span>Fluxo de laudos<br>estruturado</div>
+        <div class="showcase-benefit"><span aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 18v-3a12 12 0 0 1 24 0v3"/><path d="M4 17H2v8h6v-8H4ZM28 17h2v8h-6v-8h4ZM24 27c-2 3-5 3-8 3"/></svg></span>Atendimento<br>especializado</div>
+        <div class="showcase-benefit"><span aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 30s11-12 11-19a11 11 0 1 0-22 0c0 7 11 19 11 19Z"/><circle cx="16" cy="11" r="3.5"/></svg></span>Atuação nacional<br>para redes e hospitais</div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="sobre"><div class="container intro-grid">
+    <div class="intro-image"><img src="assets/telemedicina.png" alt="Tecnologia de telerradiologia e diagnóstico por imagem da Connecta Soluções" loading="lazy" width="1536" height="1024" decoding="async"><div class="image-caption"><strong>Conectividade que aproxima saúde e tecnologia</strong><span>Integração de serviços e soluções para a rotina das instituições.</span></div></div>
+    <div class="intro-copy"><span class="eyebrow">Sobre a Connecta</span><h2>Uma parceira para evoluir sua operação de diagnóstico.</h2><p>A Connecta Soluções atua com tecnologia e serviços para diagnóstico por imagem, apoiando clínicas, hospitais e centros especializados na organização e evolução de suas operações.</p><p>Integramos recursos tecnológicos, serviços de telerradiologia e soluções em equipamentos, considerando as necessidades de cada instituição e o escopo de cada projeto.</p><ul class="check-list"><li>Soluções integradas para diagnóstico por imagem</li><li>Tecnologia e conectividade para fluxos assistenciais</li><li>Suporte técnico e operacional conforme contratação</li><li>Atendimento a clínicas, hospitais e redes de saúde</li></ul><a class="btn" href="#contato">Converse com nossa equipe&nbsp; →</a></div>
+  </div></section>
+  <section class="section solutions-section" id="solucoes"><div class="container"><div class="section-head"><span class="eyebrow">Nossas soluções</span><h2>Tecnologia e serviços para diferentes necessidades.</h2><p>Conheça as frentes de atuação da Connecta e encontre a solução adequada à realidade da sua instituição.</p></div>
+    <div class="solutions-grid">
+      <article class="solution-card"><div class="solution-icon">⌕</div><h3>Telerradiologia e laudos</h3><p>Serviços de interpretação de exames de diagnóstico por imagem, com organização de fluxos e integração com a operação da instituição.</p><a href="#contato">Solicitar informações&nbsp; →</a></article>
+      <article class="solution-card"><div class="solution-icon">▦</div><h3>Plataforma PACS / RIS</h3><p>Recursos para gestão, armazenamento, visualização e distribuição de imagens e informações radiológicas, conforme a configuração contratada.</p><a href="#pacs">Conhecer a solução&nbsp; →</a></article>
+      <article class="solution-card"><div class="solution-icon">▣</div><h3>Locação de equipamentos</h3><p>Alternativas de locação de equipamentos para diagnóstico por imagem, dimensionadas conforme modalidade e projeto.</p><a href="#equipamentos">Ver modalidades&nbsp; →</a></article>
+      <article class="solution-card"><div class="solution-icon">⚙</div><h3>Suporte técnico</h3><p>Apoio para instalação, configuração, manutenção e continuidade operacional, de acordo com as condições de cada contrato.</p><a href="#contato">Falar com suporte&nbsp; →</a></article>
+      <article class="solution-card"><div class="solution-icon">⇄</div><h3>Integração e conectividade</h3><p>Apoio à integração de sistemas e fluxos de trabalho relacionados ao diagnóstico por imagem, considerando os requisitos técnicos do projeto.</p><a href="#contato">Avaliar integração&nbsp; →</a></article>
+      <article class="solution-card"><div class="solution-icon">⌂</div><h3>Consultoria operacional</h3><p>Entendimento dos desafios da instituição e avaliação de alternativas tecnológicas e operacionais para sua rotina de imagem.</p><a href="#contato">Conversar com especialista&nbsp; →</a></article>
+    </div>
+  </div></section>
+  <section class="section" id="pacs"><div class="container"><div class="pacs-band"><div class="pacs-photo" role="img" aria-label="Profissional analisando exames radiológicos"></div><div class="pacs-copy"><span class="eyebrow">Tecnologia para imagem médica</span><h2>PACS / RIS para conectar exames, equipes e processos.</h2><p>Uma estrutura de gestão de imagens e informações radiológicas pode apoiar o acesso aos exames, a organização do fluxo de laudos e a comunicação entre unidades. A configuração e as integrações são definidas conforme os requisitos de cada instituição.</p><div class="pacs-points"><span>Gestão de imagens</span><span>Fluxo de laudos</span><span>Integração de sistemas</span><span>Acesso conforme perfil</span></div><a class="btn btn-light" href="#contato">Solicitar apresentação&nbsp; →</a></div></div></div></section>
+  <section class="section equipment-section" id="equipamentos"><div class="container"><div class="section-head"><span class="eyebrow">Locação de equipamentos</span><h2>Estrutura para diferentes modalidades de diagnóstico.</h2><p>Consulte a Connecta sobre disponibilidade, configuração, condições de locação e serviços associados para sua unidade.</p></div>
+    <div class="equipment-grid">
+      <article class="equipment-card"><img src="assets/solucoes/01-exames-alta-precisao.jpg" alt="Equipamentos e ambiente de diagnóstico por imagem para serviços de locação" loading="lazy" width="1920" height="1080" decoding="async"><div class="equipment-body"><h3>Tomografia computadorizada</h3><p>Alternativas de locação de tomógrafos para clínicas e hospitais.</p><a href="#contato" data-subject="Locação de tomografia">Solicitar orçamento&nbsp; →</a></div></article>
+      <article class="equipment-card"><img src="assets/solucoes/04-diagnostico-por-imagem.jpg" alt="Equipamento médico para diagnóstico por imagem em clínica ou hospital" loading="lazy" width="2048" height="1234" decoding="async"><div class="equipment-body"><h3>Ressonância magnética</h3><p>Soluções de locação de equipamentos de ressonância magnética.</p><a href="#contato" data-subject="Locação de ressonância magnética">Solicitar orçamento&nbsp; →</a></div></article>
+      <article class="equipment-card"><img src="assets/mamografia.webp" alt="Equipamento de mamografia em ambiente clínico" loading="lazy" width="1672" height="941" decoding="async"><div class="equipment-body"><h3>Mamografia</h3><p>Equipamentos para compor ou ampliar a estrutura de diagnóstico mamário.</p><a href="#contato" data-subject="Locação de mamografia">Solicitar orçamento&nbsp; →</a></div></article>
+      <article class="equipment-card"><img src="assets/solucoes/02-laudos-especializados.jpg" alt="Profissional de saúde em ambiente de radiologia e análise de exames" loading="lazy" width="2048" height="1365" decoding="async"><div class="equipment-body"><h3>Raio-X digital</h3><p>Alternativas para serviços de radiologia convencional e digital.</p><a href="#contato" data-subject="Locação de raio-X">Solicitar orçamento&nbsp; →</a></div></article>
+      <article class="equipment-card"><img src="assets/solucoes/03-equipe-medica.jpg" alt="Equipe médica em ambiente de diagnóstico por imagem" loading="lazy" width="1600" height="873" decoding="async"><div class="equipment-body"><h3>Ultrassonografia</h3><p>Opções de equipamentos de ultrassom para diferentes aplicações.</p><a href="#contato" data-subject="Locação de ultrassom">Solicitar orçamento&nbsp; →</a></div></article>
+      <article class="equipment-card"><img src="assets/solucoes/05-tecnologia-inovacao.jpg" alt="Tecnologia aplicada à gestão de exames e diagnóstico por imagem" loading="lazy" width="800" height="600" decoding="async"><div class="equipment-body"><h3>CR, DR e impressão</h3><p>Soluções para radiologia computadorizada, digitalização e impressão de imagens.</p><a href="#contato" data-subject="Locação de CR, DR ou impressora">Solicitar orçamento&nbsp; →</a></div></article>
+    </div>
+    <div class="equipment-note">A disponibilidade dos modelos, marcas, configurações, acessórios, instalação e serviços de manutenção deve ser confirmada em proposta comercial específica. As imagens são ilustrativas e não representam necessariamente o modelo fornecido.</div>
+  </div></section>
+  <section class="section process-section"><div class="container"><div class="section-head"><span class="eyebrow">Como começamos</span><h2>Um processo claro, do primeiro contato à proposta.</h2><p>Entendemos a necessidade da instituição antes de indicar uma solução.</p></div><div class="process-grid">
+    <article class="process-step"><div class="step-num">01</div><h3>Entendimento</h3><p>Você apresenta a modalidade, o volume de exames e os desafios da operação.</p></article>
+    <article class="process-step"><div class="step-num">02</div><h3>Avaliação</h3><p>Nossa equipe avalia o cenário e os requisitos técnicos e operacionais.</p></article>
+    <article class="process-step"><div class="step-num">03</div><h3>Proposta</h3><p>Estruturamos uma proposta de acordo com o escopo e as condições necessárias.</p></article>
+    <article class="process-step"><div class="step-num">04</div><h3>Implantação</h3><p>As etapas de implantação e suporte são definidas conforme o contrato.</p></article>
+  </div></div></section>
+  <section class="section about-section"><div class="container about-grid"><div class="about-photo"><img src="assets/analise-radiologica.png" alt="Análise de imagens radiológicas em estação de trabalho clínica" loading="lazy" width="1536" height="1024" decoding="async"></div><div class="about-copy"><span class="eyebrow">Por que Connecta</span><h2>Uma visão integrada da operação de imagem.</h2><p>O diagnóstico por imagem envolve pessoas, processos, equipamentos e tecnologia. A Connecta reúne frentes de atuação que podem ser avaliadas de forma integrada para apoiar a realidade de cada clínica, hospital ou centro de diagnóstico.</p><p>Nosso compromisso é compreender a necessidade, apresentar alternativas claras e alinhar o escopo de atendimento com a instituição.</p><a class="btn" href="#contato">Fale com a Connecta&nbsp; →</a></div></div></section>
+  <section class="section faq-section"><div class="container"><div class="section-head"><span class="eyebrow">Dúvidas frequentes</span><h2>Informações para começar sua conversa.</h2><p>Se sua dúvida não estiver aqui, nossa equipe pode orientar o próximo passo.</p></div><div class="faq-list">
+    <details class="faq-item"><summary>Quais serviços a Connecta oferece?</summary><p>A Connecta apresenta soluções em telerradiologia, serviços de laudos médicos, plataforma PACS/RIS, locação de equipamentos para diagnóstico por imagem e apoio técnico e operacional.</p></details>
+    <details class="faq-item"><summary>Quais equipamentos podem ser consultados para locação?</summary><p>É possível consultar opções para tomografia, ressonância magnética, mamografia, raio-X, ultrassonografia, CR, DR e impressão. Modelos e disponibilidade devem ser confirmados com a equipe comercial.</p></details>
+    <details class="faq-item"><summary>A plataforma PACS/RIS pode ser integrada a outros sistemas?</summary><p>As possibilidades de integração dependem dos sistemas envolvidos, dos padrões utilizados e dos requisitos técnicos da instituição. Entre em contato para uma avaliação do cenário.</p></details>
+    <details class="faq-item"><summary>Como solicitar uma proposta?</summary><p>Preencha o formulário de contato ou selecione o setor no botão de WhatsApp. Informe a modalidade de interesse e os dados da instituição para facilitar o direcionamento.</p></details>
+    <details class="faq-item"><summary>A Connecta atende instituições fora de Brasília?</summary><p>O portal apresenta atuação e atendimento a instituições em diferentes regiões do Brasil. A viabilidade e as condições de cada projeto são avaliadas individualmente.</p></details>
+  </div></div></section>
+  <section class="cta-band"><div class="container cta-inner"><div><h2>Vamos conversar sobre a sua operação?</h2><p>Conte o que sua instituição precisa e receba um direcionamento da equipe Connecta.</p></div><a class="btn btn-light" href="#contato">Solicitar proposta&nbsp; →</a></div></section>
+  <section class="section contact-section" id="contato" aria-label="Entre em contato com a Connecta">
+  <div class="container">
+    <div class="contact-grid contact-grid-reference">
+      <aside class="contact-panel contact-panel-reference">
+        <span class="contact-kicker"><i></i> FALE COM A CONNECTA</span>
+        <h2>Estamos prontos para<br>atender você.</h2>
+        <p class="contact-intro">Entre em contato para conversar sobre telerradiologia, PACS/RIS, locação de equipamentos e soluções para diagnóstico por imagem.</p>
+
+        <div class="contact-reference-list">
+          <div class="contact-reference-item">
+            <span class="contact-round-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.3"/></svg>
+            </span>
+            <div><b>Localização</b><span>Comércio 118, Bloco Q, nº 308, Asa Sul - Brasília - Distrito Federal</span></div>
+          </div>
+
+          <div class="contact-reference-item contact-whatsapp-row">
+            <span class="contact-round-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M20 11.6a8.1 8.1 0 0 1-11.9 7.1L4 20l1.3-4A8.1 8.1 0 1 1 20 11.6Z"/><path d="M9 8.2c.3-.5.6-.5.9-.1l1 1.4c.2.3.1.6-.2.9l-.6.6c.7 1.4 1.6 2.2 3 2.9l.6-.7c.2-.3.5-.3.8-.1l1.4.9c.4.3.4.6.1 1-.5.7-1.2 1-2.1.8-3.3-.8-5.8-3.3-6.5-6.2-.2-.7.2-1.1.6-1.4Z"/></svg>
+            </span>
+            <div class="contact-whatsapp-numbers">
+              <div><b>Fale Conosco</b><a href="https://wa.me/5561993235667" target="_blank" rel="noopener noreferrer">+55 (61) 99323-5667</a></div>
+              <div><b>Fale Conosco</b><a href="https://wa.me/5531975016513" target="_blank" rel="noopener noreferrer">+55 (31) 97501-6513</a></div>
+            </div>
+          </div>
+
+          <div class="contact-reference-item">
+            <span class="contact-round-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="1.8"/><path d="m4.5 7 7.5 6 7.5-6"/></svg>
+            </span>
+            <div><b>Nos Envie um Email</b><a href="mailto:comercial@grupoconnecta.com.br">comercial@grupoconnecta.com.br</a></div>
+          </div>
+
+          <div class="contact-reference-item">
+            <span class="contact-round-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.4" cy="6.8" r=".8" class="icon-fill"/></svg>
+            </span>
+            <div><b>Instagram</b><a href="https://www.instagram.com/connecta.solucoes_/" target="_blank" rel="noopener noreferrer">@connecta.solucoes_</a></div>
+          </div>
+        </div>
+
+        <div class="contact-panel-footer">
+          <b>Connecta Soluções</b>
+          <span>Diagnóstico por imagem • Telerradiologia • Tecnologia em saúde</span>
+          <a href="https://laudo.grupoconnecta.com.br/" target="_blank" rel="noopener noreferrer">Acessar Área do Cliente / Portal de Laudos</a>
+        </div>
+      </aside>
+
+      <form class="contact-form contact-form-reference" id="contactForm">
         <h3>Solicite um contato</h3>
-        <p class="form-help">Preencha os campos abaixo. Os campos marcados com * são obrigatórios.</p>
+        <p>Preencha os campos abaixo. Os campos marcados com * são obrigatórios.</p>
         <div class="form-grid">
-          <div class="form-field"><label for="contactName">Nome *</label><input id="contactName" name="nome" autocomplete="name" required placeholder="Seu nome"></div>
-          <div class="form-field"><label for="contactCompany">Instituição / Empresa</label><input id="contactCompany" name="instituicao" autocomplete="organization" placeholder="Nome da instituição"></div>
-          <div class="form-field"><label for="contactEmail">E-mail *</label><input id="contactEmail" name="email" type="email" autocomplete="email" required placeholder="voce@empresa.com.br"></div>
-          <div class="form-field"><label for="contactPhone">Telefone / WhatsApp *</label><input id="contactPhone" name="telefone" type="tel" autocomplete="tel" required placeholder="(00) 00000-0000"></div>
-          <div class="form-field full"><label for="contactSubject">Assunto *</label><select id="contactSubject" name="assunto" required><option value="">Selecione uma opção</option><option>Telerradiologia e emissão de laudos</option><option>PACS / RIS em nuvem</option><option>Locação de equipamentos</option><option>Suporte técnico</option><option>Consultoria operacional</option><option>Outros assuntos</option></select></div>
-          <div class="form-field full"><label for="contactMessage">Mensagem *</label><textarea id="contactMessage" name="mensagem" required placeholder="Descreva brevemente como podemos ajudar..."></textarea></div>
+          <div class="field"><label for="nome">Nome *</label><input id="nome" name="nome" autocomplete="name" required placeholder="Seu nome"></div>
+          <div class="field"><label for="instituicao">Instituição / Empresa</label><input id="instituicao" name="instituicao" autocomplete="organization" placeholder="Nome da instituição"></div>
+          <div class="field"><label for="email">E-mail *</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="voce@empresa.com.br"></div>
+          <div class="field"><label for="telefone">Telefone / WhatsApp *</label><input id="telefone" name="telefone" type="tel" autocomplete="tel" required placeholder="(00) 00000-0000"></div>
+          <div class="field full"><label for="assunto">Assunto *</label><select id="assunto" name="assunto" required><option value="">Selecione uma opção</option><option>Telerradiologia e laudos</option><option>Plataforma PACS / RIS</option><option>Locação de tomografia</option><option>Locação de ressonância magnética</option><option>Locação de mamografia</option><option>Locação de raio-X / CR / DR</option><option>Locação de ultrassom</option><option>Suporte técnico</option><option>Outro assunto</option></select></div>
+          <div class="field full"><label for="mensagem">Mensagem *</label><textarea id="mensagem" name="mensagem" required placeholder="Descreva brevemente como podemos ajudar..."></textarea></div>
         </div>
-        <label class="form-consent"><input type="checkbox" required> <span>Autorizo o uso dos dados informados para que a Connecta Soluções entre em contato sobre esta solicitação.</span></label>
+        <label class="consent"><input type="checkbox" id="consent" required><span>Autorizo o uso dos dados informados para que a Connecta Soluções entre em contato sobre esta solicitação.</span></label>
         <button class="btn" type="submit">Enviar solicitação&nbsp; →</button>
-        <div class="form-status" id="contactFormStatus" role="status" aria-live="polite"></div>
+        <div class="form-status" id="formStatus" role="status"></div>
       </form>
     </div>
-  </section>
+  </div>
+</section>
 </main>
+<footer><div class="container"><div class="footer-grid">
+  <div class="footer-brand"><a href="#inicio"><img src="assets/connecta-logo.webp" alt="Connecta Soluções" loading="lazy" width="2048" height="682" decoding="async"></a><p>Diagnóstico por imagem • Telerradiologia • Tecnologia em saúde. Soluções para clínicas, hospitais e centros de diagnóstico.</p></div>
+  <div class="footer-col"><h4>Institucional</h4><div class="footer-links"><a href="#sobre">Sobre a Connecta</a><a href="#solucoes">Soluções</a><a href="#contato">Contato</a></div></div>
+  <div class="footer-col"><h4>Soluções</h4><div class="footer-links"><a href="#solucoes">Telerradiologia</a><a href="#pacs">PACS / RIS</a><a href="#equipamentos">Locação de equipamentos</a><a href="#equipamentos">Suporte e integração</a></div></div>
+  <div class="footer-col"><h4>Contato</h4><div class="footer-links"><a href="mailto:comercial@grupoconnecta.com.br">comercial@grupoconnecta.com.br</a><a href="https://www.instagram.com/connecta.solucoes_/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://laudo.grupoconnecta.com.br/" target="_blank" rel="noopener noreferrer">Área do Cliente</a></div></div>
+</div><div class="copyright"><span>© <span id="year">2026</span> Connecta Soluções. Todos os direitos reservados.</span><span>Portal institucional • Brasília – DF</span></div></div></footer>
 
-<footer id="rodape">
-  <div class="container">
-    <div class="footer-grid">
-      <div><a class="brand" href="#inicio"><img class="brand-logo" src="assets/connecta-logo.webp" alt="Connecta Soluções"></a><p><strong>Connecta Soluções</strong><br>Diagnóstico por imagem • Telerradiologia • Tecnologia em saúde</p><div class="footer-links"><a href="https://www.instagram.com/connecta.solucoes_/" target="_blank" rel="noopener noreferrer">Instagram: @connecta.solucoes_</a></div></div>
-      <div><h4>Institucional</h4><div class="footer-links"><a href="#sobre">Sobre a Connecta</a><a href="#solucoes">Soluções</a><a href="#equipamentos">Equipamentos</a></div></div>
-      <div><h4>Soluções</h4><div class="footer-links"><a href="#solucoes">Telerradiologia</a><a href="#solucoes">PACS / RIS</a><a href="#equipamentos">Locação de equipamentos</a></div></div>
-      <div><h4>Contato</h4><div class="footer-links"><a href="https://grupoconnecta.com.br/">Site institucional</a><a href="#proposta">Solicitar proposta</a><a href="mailto:contato@grupoconnecta.com.br">E-mail comercial</a></div></div>
-    </div>
-    <div class="copyright">© 2026 Connecta Soluções. Todos os direitos reservados.</div>
-  </div>
-</footer>
-
-<!-- WHATSAPP CONNECTA SOLUÇÕES -->
-
-<div id="connecta-whatsapp">
-
-  <button id="wa-main">✆ Fale conosco</button>
-
-  <div id="wa-panel" hidden>
-    <div class="wa-header">
-      <strong>Connecta Soluções</strong>
-      <button id="wa-close">✕</button>
-      <small>Escolha um atendimento</small>
-    </div>
-
-    <div id="wa-contacts"></div>
-  </div>
-
+<button class="wa-launch" id="waLaunch" aria-haspopup="dialog" aria-expanded="false" aria-controls="waPanel">◉ Fale conosco</button>
+<div class="wa-panel" id="waPanel" role="dialog" aria-label="Canais de WhatsApp da Connecta" hidden>
+  <div class="wa-head"><div><strong>Connecta Soluções</strong><small>Escolha o canal de atendimento</small></div><button class="wa-close" id="waClose" aria-label="Fechar">×</button></div>
+  <div class="wa-list" id="waList"></div>
 </div>
-
-<style>
-#wa-main {
-  position: fixed;
-  right: 22px;
-  bottom: 22px;
-  background: #16a34a;
-  color: white;
-  border: none;
-  border-radius: 40px;
-  padding: 15px 22px;
-  cursor: pointer;
-  z-index: 99999;
-  font-size: 16px;
-  box-shadow: 0 4px 15px #0003;
-}
-
-#wa-panel {
-  position: fixed;
-  right: 22px;
-  bottom: 85px;
-  width: 310px;
-  max-width: calc(100vw - 44px);
-  background: white;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 5px 25px #0003;
-  z-index: 99999;
-  font-family: Arial, sans-serif;
-}
-
-.wa-header {
-  background: #075e54;
-  color: white;
-  padding: 18px;
-}
-
-.wa-header small {
-  display: block;
-  margin-top: 8px;
-}
-
-#wa-close {
-  float: right;
-  background: transparent;
-  color: white;
-  border: 0;
-  cursor: pointer;
-}
-
-.wa-contact {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px;
-  text-decoration: none;
-  color: #222;
-  border-bottom: 1px solid #eee;
-}
-
-.wa-contact:hover {
-  background: #f3f8f5;
-}
-
-.wa-icon {
-  font-size: 25px;
-  color: #16a34a;
-}
-
-.wa-contact small {
-  display: block;
-  color: #777;
-  margin-top: 4px;
-}
-</style>
-
 <script>
-const contatos = [
-  {
-    setor: "Comercial Região Centro Oeste",
-    descricao: "Propostas Comerciais RIS/PACS ou Locações de Equipamentos",
-    numero: "5561993235667"
-  },
-  {
-    setor: "Comercial Região Sudesde",
-    descricao: "Propostas Comerciais RIS/PACS ou Locações de Equipamentos",
-    numero: "5531975016513"
-  },
-  {
-    setor: "Suporte Técnico Geral",
-    descricao: "Informações e assistencia técnica de serviços",
-    numero: "5531975016513"
-  }
-];
+  // CONTATOS WHATSAPP CONNECTA
+  const whatsappContacts = [
+    {
+      department: 'Propostas comerciais no Centro-Oeste',
+      description: 'Propostas e locação de equipamentos',
+      number: '5561993235667'
+    },
+    {
+      department: 'Propostas comerciais no Sudeste',
+      description: 'Propostas e locação de equipamentos',
+      number: '5531975016513'
+    },
+    {
+      department: 'Suporte Técnico',
+      description: 'Suporte e atendimento técnico',
+      number: '5561993235667'
+    }
+  ];
 
-const painel = document.getElementById("wa-panel");
-const lista = document.getElementById("wa-contacts");
+  const waPanel = document.getElementById('waPanel');
+  const waLaunch = document.getElementById('waLaunch');
+  const waList = document.getElementById('waList');
 
-contatos.forEach(c => {
-  const link = document.createElement("a");
+  // Ícone WhatsApp em SVG
+  const whatsappIcon = `
+    <svg class="wa-icon" viewBox="0 0 32 32"
+         xmlns="http://www.w3.org/2000/svg"
+         aria-hidden="true">
+      <path fill="currentColor"
+        d="M16 2.5A13.4 13.4 0 0 0 4.5 22.8L2.7 29.5l6.9-1.8A13.5 13.5 0 1 0 16 2.5Zm0 24.5c-2 0-4-.5-5.7-1.6l-.4-.2-4.1 1.1 1.1-4-.3-.5A10.9 10.9 0 1 1 16 27Zm6-8.2c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a9 9 0 0 1-4.5-3.9c-.3-.5.3-.5.9-1.7.1-.2 0-.4 0-.6s-.7-1.8-1-2.5c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a13 13 0 0 0 5 4.4c.7.3 1.3.5 1.8.6.7.2 1.4.2 2 .1.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.2-.2-.5-.4Z"/>
+    </svg>
+  `;
 
-  link.className = "wa-contact";
-  link.href = `https://wa.me/${c.numero}?text=${encodeURIComponent(
-    "Olá! Vim pelo portal da Connecta Soluções."
-  )}`;
+  // Criar lista de contatos
+  whatsappContacts.forEach(contact => {
 
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
+    const row = document.createElement('div');
+    row.className = 'wa-item';
 
-  const icon = document.createElement("span");
-  icon.className = "wa-icon";
-  icon.textContent = "◉";
+    const symbol = document.createElement('span');
+    symbol.className = 'wa-symbol';
+    symbol.innerHTML = whatsappIcon;
 
-  const info = document.createElement("span");
+    const info = document.createElement('div');
+    info.className = 'wa-info';
 
-  const nome = document.createElement("strong");
-  nome.textContent = c.setor;
+    const name = document.createElement('strong');
+    name.textContent = contact.department;
 
-  const descricao = document.createElement("small");
-  descricao.textContent = c.descricao;
+    const description = document.createElement('small');
+    description.textContent = contact.description;
 
-  info.append(nome, descricao);
-  link.append(icon, info);
-  lista.appendChild(link);
-});
+    info.append(name, description);
 
-document.getElementById("wa-main").onclick = () => {
-  painel.hidden = !painel.hidden;
-};
+    const link = document.createElement('a');
 
-document.getElementById("wa-close").onclick = () => {
-  painel.hidden = true;
-};
-</script>
+    link.href = 'https://wa.me/' + contact.number +
+      '?text=' + encodeURIComponent(
+        'Olá! Vim pelo portal da Connecta Soluções e gostaria de falar sobre ' +
+        contact.department + '.'
+      );
 
-<!-- FIM WHATSAPP CONNECTA -->
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.className = 'wa-button';
 
-<script>
-  // O formulário prepara uma mensagem para o aplicativo de e-mail do visitante.
-  // Para envio direto pelo site, conecte-o posteriormente a um serviço/backend seguro.
-  document.getElementById('connectaContactForm').addEventListener('submit', function(event){
-    event.preventDefault();
-    if(!this.reportValidity()) return;
-    const data = new FormData(this);
-    const subject = 'Contato pelo site Connecta - ' + data.get('assunto');
-    const body = [
-      'Nome: ' + data.get('nome'),
-      'Instituição: ' + (data.get('instituicao') || 'Não informado'),
-      'E-mail: ' + data.get('email'),
-      'Telefone: ' + data.get('telefone'),
-      'Assunto: ' + data.get('assunto'),
-      '', 'Mensagem:', data.get('mensagem')
-    ].join('\n');
-    const status = document.getElementById('contactFormStatus');
-    status.style.display = 'block';
-    status.textContent = 'Seu aplicativo de e-mail será aberto com a solicitação preenchida. Revise e envie a mensagem para concluir o contato.';
-    window.location.href = 'mailto:comercial@grupoconnecta.com.br?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    link.innerHTML = whatsappIcon + '<span>Conversar</span>';
+
+    row.append(symbol, info, link);
+    waList.append(row);
   });
+
+  // Abrir e fechar painel
+  function setWa(open) {
+    waPanel.hidden = !open;
+    waLaunch.setAttribute('aria-expanded', String(open));
+  }
+
+  waLaunch.addEventListener('click', () => {
+    setWa(waPanel.hidden);
+  });
+
+  document.getElementById('waClose').addEventListener('click', () => {
+    setWa(false);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') setWa(false);
+  });
+
+  // Menu responsivo
+  const menuToggle = document.getElementById('menuToggle');
+  const siteNav = document.getElementById('siteNav');
+
+  menuToggle.addEventListener('click', () => {
+    const open = siteNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.textContent = open ? '×' : '☰';
+  });
+
+  siteNav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      siteNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    });
+  });
+
+  // Seleção automática de assunto
+  document.querySelectorAll('[data-subject]').forEach(a => {
+    a.addEventListener('click', () => {
+      const select = document.getElementById('assunto');
+      const subject = a.dataset.subject;
+
+      for (const option of select.options) {
+        if (option.text.toLowerCase().includes(
+          subject.toLowerCase().replace('locação de ', '')
+        )) {
+          select.value = option.value;
+          break;
+        }
+      }
+    });
+  });
+
+  // Formulário de contato
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    if (!this.reportValidity()) return;
+
+    const d = new FormData(this);
+
+    const subject = 'Contato pelo portal Connecta - ' + d.get('assunto');
+
+    const body = [
+      'Nome: ' + d.get('nome'),
+      'Instituição: ' + (d.get('instituicao') || 'Não informado'),
+      'E-mail: ' + d.get('email'),
+      'Telefone: ' + d.get('telefone'),
+      'Assunto: ' + d.get('assunto'),
+      '',
+      'Mensagem:',
+      d.get('mensagem')
+    ].join('\n');
+
+    document.getElementById('formStatus').style.display = 'block';
+
+    document.getElementById('formStatus').textContent =
+      'Seu aplicativo de e-mail será aberto. Revise e envie a mensagem.';
+
+    window.location.href =
+      'mailto:comercial@grupoconnecta.com.br?subject=' +
+      encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(body);
+  });
+
+  // Ano automático
+  document.getElementById('year').textContent =
+    new Date().getFullYear();
+
 </script>
 </body>
 </html>
