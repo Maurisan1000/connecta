@@ -33,6 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <style>
     :root{--navy:#002080;--navy2:#123f73;--blue:#1769aa;--green:#36a852;--green2:#21843d;--ink:#172b45;--muted:#65758a;--pale:#f3f7fb;--line:#e2eaf2;--white:#fff;--shadow:0 18px 48px rgba(9,43,85,.11);--radius:22px;--max:1200px}
     *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;color:var(--ink);font-family:'DM Sans',Arial,sans-serif;background:#fff}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}button,input,select,textarea{font:inherit}.container{width:min(var(--max),calc(100% - 44px));margin-inline:auto}.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--green2);font-size:12px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.eyebrow:before{content:'';width:25px;height:2px;background:currentColor}.section{padding:88px 0}.section-head{max-width:740px;margin:0 auto 42px;text-align:center}.section-head .eyebrow{justify-content:center}.section-head h2{font:800 clamp(30px,3.3vw,44px)/1.12 Manrope,sans-serif;letter-spacing:-1.5px;color:var(--navy);margin:15px 0}.section-head p{color:var(--muted);font-size:16px;line-height:1.7;margin:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:13px 21px;border:1px solid transparent;border-radius:999px;background:var(--green);color:#fff;font-weight:800;font-size:14px;box-shadow:0 9px 22px rgba(54,168,82,.2);transition:.2s;cursor:pointer}.btn:hover{transform:translateY(-2px);background:var(--green2)}.btn-light{background:#fff;color:var(--navy);box-shadow:none}.btn-light:hover{background:#edf5fb;color:var(--navy)}.btn-outline{background:transparent;border-color:rgba(255,255,255,.55);color:#fff;box-shadow:none}.btn-outline:hover{background:rgba(255,255,255,.1)}
@@ -222,6 +223,76 @@
         padding: 8px 10px;
         font-size: 11px;
     }
+}
+
+
+/* Módulo adicional: presença nacional Connecta — estilos isolados */
+.connecta-map-section{padding:54px 0 58px;background:var(--pale)}
+.connecta-map-section .container{width:min(1080px,calc(100% - 44px))}
+.connecta-map-head{max-width:690px;text-align:center;margin:0 auto 24px}
+.connecta-map-head .eyebrow{justify-content:center}
+.connecta-map-head h2{font:800 clamp(25px,2.8vw,36px)/1.13 Manrope,sans-serif;letter-spacing:-1.1px;color:var(--navy);margin:10px 0}
+.connecta-map-head p{font-size:14px;line-height:1.65;color:var(--muted);margin:0}
+.connecta-map-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.connecta-map-stat{min-height:82px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 22px rgba(9,43,85,.055);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 8px}
+.connecta-map-stat strong{font:800 clamp(24px,2.5vw,32px)/1 Manrope,sans-serif;color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:-.8px}
+.connecta-map-stat strong .connecta-plus{color:var(--blue)}
+.connecta-map-stat span{font-size:11px;line-height:1.25;font-weight:700;color:var(--ink);margin-top:7px}
+.connecta-map-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(230px,.75fr);gap:14px;align-items:stretch}
+.connecta-map-card,.connecta-map-info{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 8px 22px rgba(9,43,85,.05);overflow:hidden}
+.connecta-map-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 18px 9px}
+.connecta-map-card-head h3,.connecta-map-info h3{font:800 17px/1.2 Manrope,sans-serif;color:var(--navy);margin:5px 0 0}
+.connecta-map-kicker{font-size:9px;letter-spacing:1.4px;font-weight:800;color:var(--green2);text-transform:uppercase}
+.connecta-map-pill{font-size:10px;font-weight:700;color:var(--green2);background:#eef8f0;padding:6px 9px;border-radius:20px;white-space:nowrap}
+#connecta-brazil-map{height:330px;width:100%;background:#f7fafc}
+.connecta-map-legend{display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding:9px 16px;color:var(--muted);font-size:10px}
+.connecta-map-legend span{display:inline-flex;align-items:center;gap:6px}
+.connecta-map-swatch{width:9px;height:9px;border-radius:3px;display:inline-block}
+.connecta-map-info{padding:18px;display:flex;flex-direction:column}
+.connecta-map-info h3{font-size:17px;margin:7px 0 8px}
+.connecta-map-info>p{font-size:11px;line-height:1.55;color:var(--muted);margin:0 0 13px}
+.connecta-map-services{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:8px}
+.connecta-map-services li{display:flex;gap:8px;align-items:center;font-size:11px;font-weight:650;color:var(--ink)}
+.connecta-map-services b{width:22px;height:22px;flex:0 0 22px;display:grid;place-items:center;border-radius:6px;background:#edf4fa;color:var(--blue);font-size:9px}
+.connecta-map-selection{border-top:1px solid var(--line);padding-top:11px;margin-top:auto}
+.connecta-map-selection-head{display:flex;justify-content:space-between;gap:8px;font-size:10px;font-weight:700;color:var(--navy)}
+.connecta-map-selection-head span:last-child{color:var(--muted);font-weight:600}
+#connecta-state-count{color:var(--blue)}
+#connecta-selected-states{display:flex;flex-wrap:wrap;gap:5px;min-height:24px;margin:8px 0}
+.connecta-state-chip{font-size:9px;font-weight:700;color:var(--navy);background:#edf5fa;border:1px solid #d9e8f1;border-radius:20px;padding:4px 7px}
+.connecta-state-empty{font-size:10px;color:var(--muted)}
+.connecta-map-actions{display:flex;gap:7px}
+.connecta-map-actions button{border:1px solid var(--blue);border-radius:6px;padding:7px 9px;background:var(--blue);color:#fff;font-size:10px;font-weight:700;cursor:pointer}
+.connecta-map-actions button.secondary{background:#fff;color:var(--blue)}
+.connecta-map-contact{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px;padding:10px 12px;border-radius:7px;background:var(--navy);color:#fff;font-size:10px;font-weight:700}
+.connecta-map-contact:hover{background:var(--blue)}
+.connecta-map-note{font-size:9px;color:var(--muted);line-height:1.45;margin:10px 0 0}
+.connecta-map-section .leaflet-container{font-family:'DM Sans',Arial,sans-serif}
+.connecta-map-section .leaflet-tooltip.connecta-state-tooltip{background:var(--navy);border:0;color:#fff;border-radius:4px;box-shadow:none;font-size:10px;font-weight:700;padding:4px 6px}
+.connecta-map-section .leaflet-tooltip.connecta-state-tooltip:before{display:none}
+@media(max-width:850px){
+ .connecta-map-layout{grid-template-columns:1fr}
+ #connecta-brazil-map{height:310px}
+ .connecta-map-info{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+ .connecta-map-info>.connecta-map-kicker,.connecta-map-info>h3,.connecta-map-info>p{grid-column:1/-1}
+ .connecta-map-services{grid-column:1}
+ .connecta-map-selection{grid-column:2;grid-row:4/ span 2;border-top:0;border-left:1px solid var(--line);padding:0 0 0 14px;margin:0}
+ .connecta-map-contact{grid-column:1/-1}
+}
+@media(max-width:600px){
+ .connecta-map-section{padding:42px 0}
+ .connecta-map-section .container{width:calc(100% - 28px)}
+ .connecta-map-head{margin-bottom:18px}
+ .connecta-map-head p{font-size:12px}
+ .connecta-map-stats{gap:8px;margin-bottom:12px}
+ .connecta-map-stat{min-height:72px;padding:9px 5px;border-radius:10px}
+ .connecta-map-stat strong{font-size:24px}
+ .connecta-map-stat span{font-size:9px;margin-top:5px}
+ .connecta-map-card-head{padding:13px 13px 8px}
+ #connecta-brazil-map{height:275px}
+ .connecta-map-info{display:flex;padding:15px}
+ .connecta-map-selection{border-top:1px solid var(--line);border-left:0;padding:10px 0 0;margin-top:5px}
+ .connecta-map-contact{width:100%}
 }
 
   </style>
@@ -527,6 +598,61 @@
     <div class="intro-image"><img src="assets/telemedicina.png" alt="Tecnologia de telerradiologia e diagnóstico por imagem da Connecta Soluções" loading="lazy" width="1536" height="1024" decoding="async"><div class="image-caption"><strong>Conectividade que aproxima saúde e tecnologia</strong><span>Integração de serviços e soluções para a rotina das instituições.</span></div></div>
     <div class="intro-copy"><span class="eyebrow">Sobre a Connecta</span><h2>Uma parceira para evoluir sua operação de diagnóstico.</h2><p>A Connecta Soluções atua com tecnologia e serviços para diagnóstico por imagem, apoiando clínicas, hospitais e centros especializados na organização e evolução de suas operações.</p><p>Integramos recursos tecnológicos, serviços de telerradiologia e soluções em equipamentos, considerando as necessidades de cada instituição e o escopo de cada projeto.</p><ul class="check-list"><li>Soluções integradas para diagnóstico por imagem</li><li>Tecnologia e conectividade para fluxos assistenciais</li><li>Suporte técnico e operacional conforme contratação</li><li>Atendimento a clínicas, hospitais e redes de saúde</li></ul><a class="btn" href="#contato">Converse com nossa equipe&nbsp; →</a></div>
   </div></section>
+
+  <!-- Módulo adicional de atuação nacional. O conteúdo original do portal foi preservado. -->
+  <section class="section connecta-map-section" id="atuacao-nacional" aria-labelledby="connecta-map-title">
+    <div class="container">
+      <div class="connecta-map-head">
+        <span class="eyebrow">Presença nacional</span>
+        <h2 id="connecta-map-title">Connecta: tecnologia que alcança todo o Brasil.</h2>
+        <p>Conectamos hospitais, clínicas e centros de diagnóstico a soluções em telerradiologia, PACS/RIS e tecnologia para diagnóstico por imagem.</p>
+      </div>
+
+      <div class="connecta-map-stats" aria-label="Indicadores institucionais">
+        <div class="connecta-map-stat"><strong data-connecta-count="100" data-prefix="+"><span class="connecta-plus">+</span>0</strong><span>Médicos especialistas</span></div>
+        <div class="connecta-map-stat"><strong data-connecta-count="40000" data-prefix="+"><span class="connecta-plus">+</span>0</strong><span>Laudos por mês</span></div>
+        <div class="connecta-map-stat"><strong data-connecta-count="150" data-prefix="+"><span class="connecta-plus">+</span>0</strong><span>Clientes em todo o Brasil</span></div>
+        <div class="connecta-map-stat"><strong data-connecta-count="24" data-suffix="/7">0/7</strong><span>Atendimento contínuo</span></div>
+      </div>
+
+      <div class="connecta-map-layout">
+        <div class="connecta-map-card">
+          <div class="connecta-map-card-head">
+            <div><span class="connecta-map-kicker">Alcance geográfico</span><h3>Área de presença por estado no brasil</h3></div>
+            <span class="connecta-map-pill">Cobertura nacional</span>
+          </div>
+          <div id="connecta-brazil-map" role="img" aria-label="Mapa interativo dos estados brasileiros"></div>
+          <div class="connecta-map-legend">
+            <span><i class="connecta-map-swatch" style="background:#36a852"></i>Estados de presença no brasil</span>
+            <span><i class="connecta-map-swatch" style="background:#dce6ef"></i>Demais estados</span>
+          </div>
+        </div>
+
+        <aside class="connecta-map-info">
+          <span class="connecta-map-kicker">Soluções Connecta</span>
+          <h3>Estrutura especializada para sua instituição.</h3>
+          <p>Selecione no mapa os estados que representam a área de atuação confirmada da empresa.</p>
+          <ul class="connecta-map-services">
+            <li><b>01</b>Telerradiologia e emissão de laudos</li>
+            <li><b>02</b>Plataforma PACS / RIS</li>
+            <li><b>03</b>Locação de equipamentos</li>
+            <li><b>04</b>Suporte e integração tecnológica</li>
+          </ul>
+          <div class="connecta-map-selection">
+            <div class="connecta-map-selection-head"><span>Pontos de presença por estado no Brasil</span><span><b id="connecta-state-count">0</b> / 27</span></div>
+            <div id="connecta-selected-states"><span class="connecta-state-empty">Selecione estados no mapa.</span></div>
+            <div class="connecta-map-actions">
+              <button type="button" class="secondary" id="connecta-clear">Limpar</button>
+              <button type="button" id="connecta-all">Selecionar todos</button>
+            </div>
+          </div>
+          <a class="connecta-map-contact" href="#contato">Converse com nossa equipe <span aria-hidden="true">→</span></a>
+        </aside>
+      </div>
+      <p class="connecta-map-note">Os indicadores e estados destacados correspondem aos dados operacionais e pontos de presença efetivamente confirmados pea Connecta Soluções.</p>
+    </div>
+  </section>
+
   <section class="section solutions-section" id="solucoes"><div class="container"><div class="section-head"><span class="eyebrow">Nossas soluções</span><h2>Tecnologia e serviços para diferentes necessidades.</h2><p>Conheça as frentes de atuação da Connecta e encontre a solução adequada à realidade da sua instituição.</p></div>
     <div class="solutions-grid">
       <article class="solution-card"><div class="solution-icon">⌕</div><h3>Telerradiologia e laudos</h3><p>Serviços de interpretação de exames de diagnóstico por imagem, com organização de fluxos e integração com a operação da instituição.</p><a href="#contato">Solicitar informações&nbsp; →</a></article>
@@ -806,5 +932,122 @@
     new Date().getFullYear();
 
 </script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+/* Inicialização isolada do mapa de atuação Connecta */
+(() => {
+  const section = document.getElementById('atuacao-nacional');
+  if (!section || section.dataset.mapReady === '1') return;
+  section.dataset.mapReady = '1';
+
+  // Os contadores iniciam ao entrar na área visível e reiniciam em cada atualização da página.
+  const counters = section.querySelectorAll('[data-connecta-count]');
+  const animateCounters = () => counters.forEach(el => {
+    if (el.dataset.animated === '1') return;
+    el.dataset.animated = '1';
+    const target = Number(el.dataset.connectaCount);
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    const start = performance.now(), duration = 1500;
+    const tick = now => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const value = Math.floor(target * eased).toLocaleString('pt-BR');
+      el.innerHTML = (prefix ? '<span class="connecta-plus">' + prefix + '</span>' : '') + value + suffix;
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        animateCounters();
+        observer.disconnect();
+      }
+    }, {threshold:.18});
+    observer.observe(section);
+  } else animateCounters();
+
+  const mapNode = section.querySelector('#connecta-brazil-map');
+  if (!window.L) {
+    mapNode.innerHTML = '<p style="padding:20px;color:#65758a;font-size:12px">O mapa não pôde ser carregado. Verifique a conexão com a internet.</p>';
+    return;
+  }
+
+  const stateNames = {
+    AC:'Acre',AL:'Alagoas',AP:'Amapá',AM:'Amazonas',BA:'Bahia',CE:'Ceará',
+    DF:'Distrito Federal',ES:'Espírito Santo',GO:'Goiás',MA:'Maranhão',
+    MT:'Mato Grosso',MS:'Mato Grosso do Sul',MG:'Minas Gerais',PA:'Pará',
+    PB:'Paraíba',PR:'Paraná',PE:'Pernambuco',PI:'Piauí',RJ:'Rio de Janeiro',
+    RN:'Rio Grande do Norte',RS:'Rio Grande do Sul',RO:'Rondônia',RR:'Roraima',
+    SC:'Santa Catarina',SP:'São Paulo',SE:'Sergipe',TO:'Tocantins'
+  };
+  const selected = new Set(['AP','DF','GO','MT','MS','MA','PA','RO','RR','MG','CE','ES','PB']);
+  const layers = new Map();
+  const map = L.map(mapNode, {scrollWheelZoom:false, zoomControl:true, attributionControl:true});
+  const baseStyle = {color:'#fff',weight:1.2,fillColor:'#dce6ef',fillOpacity:1};
+  const selectedStyle = {color:'#fff',weight:1.5,fillColor:'#36a852',fillOpacity:1};
+  const hoverStyle = {color:'#fff',weight:2.2,fillColor:'#21843d',fillOpacity:1};
+  const getCode = feature => {
+    const p = feature.properties || {};
+    if (p.sigla || p.SIGLA) return String(p.sigla || p.SIGLA).toUpperCase();
+    const n = String(p.name || p.nome || '').toLowerCase();
+    return Object.keys(stateNames).find(code => stateNames[code].toLowerCase() === n) || '';
+  };
+  const updatePanel = () => {
+    section.querySelector('#connecta-state-count').textContent = selected.size;
+    const list = section.querySelector('#connecta-selected-states');
+    list.innerHTML = '';
+    if (!selected.size) {
+      const empty = document.createElement('span');
+      empty.className = 'connecta-state-empty';
+      empty.textContent = 'Selecione estados no mapa.';
+      list.appendChild(empty);
+      return;
+    }
+    [...selected].sort().forEach(code => {
+      const chip = document.createElement('span');
+      chip.className = 'connecta-state-chip';
+      chip.textContent = code + ' · ' + stateNames[code];
+      list.appendChild(chip);
+    });
+  };
+  const toggleState = (code, on) => {
+    if (on) selected.add(code); else selected.delete(code);
+    const layer = layers.get(code);
+    if (layer) layer.setStyle(selected.has(code) ? selectedStyle : baseStyle);
+    updatePanel();
+  };
+
+  fetch('https://raw.githubusercontent.com/codeforgermany/click_that_hood/main/public/data/brazil-states.geojson')
+    .then(response => { if (!response.ok) throw new Error('GeoJSON indisponível'); return response.json(); })
+    .then(data => {
+      const geo = L.geoJSON(data, {
+        style: feature => selected.has(getCode(feature)) ? selectedStyle : baseStyle,
+        onEachFeature: (feature, layer) => {
+          const code = getCode(feature);
+          if (!code) return;
+          layers.set(code, layer);
+          layer.bindTooltip((stateNames[code] || code) + ' (' + code + ')', {sticky:true,className:'connecta-state-tooltip'});
+          layer.on({
+            mouseover: () => layer.setStyle(hoverStyle),
+            mouseout: () => layer.setStyle(selected.has(code) ? selectedStyle : baseStyle),
+            click: () => toggleState(code, !selected.has(code))
+          });
+        }
+      }).addTo(map);
+      map.fitBounds(geo.getBounds(), {padding:[8,8]});
+      updatePanel();
+      setTimeout(() => map.invalidateSize(), 180);
+      section.querySelector('#connecta-clear').addEventListener('click', () => [...selected].forEach(code => toggleState(code,false)));
+      section.querySelector('#connecta-all').addEventListener('click', () => Object.keys(stateNames).forEach(code => toggleState(code,true)));
+    })
+    .catch(() => {
+      mapNode.innerHTML = '<p style="padding:20px;color:#65758a;font-size:12px">Não foi possível carregar os dados do mapa. Verifique o acesso a dados geográficos externos no servidor.</p>';
+    });
+})();
+</script>
+
 </body>
 </html>
