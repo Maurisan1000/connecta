@@ -15,7 +15,7 @@ PUBLICACAO
 WHATSAPP - ATENCAO
 Dois contatos foram mantidos conforme os numeros exibidos no portal atual:
 - Comercial: +55 61 99323-5667
-- Atendimento: +55 31 97501-6513
+- Atendimento: +55 31 99501-2613
 
 O terceiro canal (Suporte tecnico) esta preparado, mas sem numero ativo para evitar publicar um telefone incorreto. No final do index.html, procure whatsappContacts e preencha o campo number do terceiro contato com DDI + DDD + numero, somente digitos.
 
