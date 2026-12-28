@@ -1,53 +1,36 @@
-SEO - CONNECTA SOLUÇÕES
-======================
+SEO TÉCNICO — CONNECTA SOLUÇÕES
+================================
 
-O que foi aprimorado no portal:
-- Title e meta description direcionados aos serviços efetivamente apresentados.
-- Canonical preservado para https://grupoconnecta.com.br/.
-- Metadados Open Graph e Twitter para compartilhamento social.
-- Dados estruturados Schema.org: Organization, WebSite, WebPage, Service e FAQPage.
-- Textos alternativos das imagens refinados sem trocar as imagens.
-- Largura/altura e decoding async adicionados às imagens para reduzir mudanças de layout.
-- Sitemap atualizado e robots.txt preservado.
-- Idioma pt-BR, viewport mobile e preload da imagem principal preservados.
+O pacote organiza o portal para facilitar rastreamento, compreensão e descoberta das páginas pelo Google.
 
-Após publicar:
-1. Publique todos os arquivos mantendo a pasta assets e suas subpastas.
-2. Acesse https://grupoconnecta.com.br/robots.txt e confirme que está acessível.
-3. Acesse https://grupoconnecta.com.br/sitemap.xml e confirme que abre sem erro.
-4. Cadastre/verifique o domínio no Google Search Console.
-5. Envie o sitemap: https://grupoconnecta.com.br/sitemap.xml.
-6. Use a inspeção de URL do Search Console para solicitar rastreamento da página inicial.
-7. Teste os dados estruturados no Rich Results Test e a página no PageSpeed Insights.
-8. Atualize os perfis e diretórios empresariais oficiais com o mesmo nome, telefone, endereço e site.
+IMPLEMENTADO
+- Sitemap XML válido, com URLs absolutas das oito páginas HTML públicas.
+- robots.txt válido, permitindo rastreamento e apontando para o sitemap.
+- Títulos e meta descriptions exclusivos por página, em português do Brasil.
+- Meta robots index,follow e prévias ampliadas.
+- Open Graph e Twitter Cards coerentes com cada página.
+- Dados estruturados JSON-LD: Organization, WebSite, WebPage, Service, FAQPage e BreadcrumbList, conforme o conteúdo de cada página.
+- Referências de navegação estruturada atualizadas para as páginas HTML individuais, em vez de âncoras da página inicial.
+- Navegação e links internos com rótulos descritivos, incluindo Quem Somos, Telerradiologia, PACS / RIS, Locação de Equipamentos, Infraestrutura e Tecnologia e Contato.
+- Telefone de contato do segundo canal corrigido para +55 61 99204-1791 nos dados estruturados da organização.
+- Nenhuma tag rel=canonical foi adicionada. As URLs do sitemap são endereços absolutos para descoberta e não criam, por si só, uma diretiva canonical.
 
-Importante:
-- SEO não garante posição ou indexação imediata; o Google decide quando rastrear,
-  indexar e como classificar a página.
-- Não foi inserido Google Analytics, Tag Manager ou Pixel porque não foi fornecido
-  um ID oficial de medição.
-- Não foram adicionados prêmios, certificações, registros profissionais,
-  avaliações, horários ou promessas técnicas não confirmadas.
-- A página continua sendo uma página institucional única; o sitemap lista apenas
-  a URL canônica real. Páginas separadas podem ser criadas futuramente para cada
-  serviço, se houver conteúdo próprio e informações validadas.
+COMO PUBLICAR
+1. Envie todos os arquivos do pacote para a raiz pública do domínio, mantendo os nomes das páginas e a pasta assets.
+2. Confirme que estas URLs abrem sem erro: /robots.txt e /sitemap.xml.
+3. Verifique no navegador se todas as páginas HTML respondem com status HTTP 200.
+4. No Google Search Console, adicione/verifique a propriedade do domínio grupoconnecta.com.br.
+5. Em Indexação > Sitemaps, envie sitemap.xml.
+6. Use Inspeção de URL para solicitar indexação da página inicial e das páginas principais.
+7. Verifique os dados estruturados com o Teste de pesquisa aprimorada e o Schema Markup Validator.
+8. Acompanhe páginas indexadas, consultas e problemas de rastreamento no Search Console.
 
+SOBRE O RESULTADO DA IMAGEM
+O Google decide automaticamente se exibe sitelinks abaixo do resultado principal. Não existe marcação, sitemap ou configuração que obrigue a exibição nem permita escolher exatamente quais sitelinks aparecem. A arquitetura clara, os títulos exclusivos, a navegação consistente, os links internos e a relevância das páginas ajudam o Google a identificar os atalhos mais úteis. A aparência final também depende da indexação, autoridade, consultas e algoritmos do Google.
 
-PRÉVIA AO COMPARTILHAR O LINK (WHATSAPP / REDES SOCIAIS)
--------------------------------------------------------
-Foi adicionada a imagem assets/connecta-compartilhamento.jpg (1200x630)
-e configurados og:image, og:title, og:description, og:url e Twitter Card.
-A prévia é lida pelos robôs de compartilhamento a partir dos metadados Open Graph.
-
-Depois de publicar:
-1. Envie a pasta assets completa e o index.html atualizado para o servidor.
-2. Confirme que esta URL abre publicamente:
-   https://grupoconnecta.com.br/assets/connecta-compartilhamento.jpg
-3. Teste o endereço no Sharing Debugger do Facebook/Meta e atualize o cache,
-   se disponível. O WhatsApp pode manter a prévia antiga em cache por algum tempo.
-4. Ao compartilhar, envie o link completo https://grupoconnecta.com.br/.
-
-Observação: o cartão não é desenhado por JavaScript dentro da página. WhatsApp,
-Facebook e outros serviços montam a prévia lendo os metadados Open Graph do HTML
-e baixando a imagem indicada em og:image. Por isso a imagem precisa estar no
-servidor, acessível sem login e sem bloqueio por robots/firewall.
+OBSERVAÇÕES IMPORTANTES
+- O sitemap ajuda o Google a descobrir URLs, mas não garante rastreamento, indexação ou posicionamento.
+- Os URLs absolutos no sitemap não substituem uma tag canonical; nenhuma foi criada neste pacote, conforme solicitado anteriormente.
+- Revise os dados de contato, endereço, área de atendimento e descrições comerciais antes da publicação.
+- Não foram inventadas certificações, avaliações, prêmios ou credenciais.
+- Depois de publicar, o Google pode levar dias ou semanas para atualizar os resultados; não há prazo garantido.

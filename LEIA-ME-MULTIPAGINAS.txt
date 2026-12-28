@@ -1,0 +1,27 @@
+CONNECTA SOLUÇÕES — VERSÃO MULTIPÁGINAS
+========================================
+
+Estrutura:
+- index.html                         Página inicial
+- quem-somos.html                    Apresentação institucional
+- telerradiologia.html               Laudos médicos e interpretação de exames
+- pacs-ris.html                      Gestão e armazenamento de imagens
+- locacao-equipamentos.html          Tomografia, ressonância, mamografia, raio-X e outros
+- infraestrutura-tecnologia.html    Suporte e integração tecnológica
+- contato.html                       Contato comercial
+- solucoes-connecta.html             Página adicional da plataforma Connecta
+- sitemap.xml                        Sitemap atualizado
+- robots.txt                         Instrução de rastreamento
+
+PUBLICAÇÃO
+1. Faça backup da versão atual da hospedagem.
+2. Envie o conteúdo da pasta "connecta" para a raiz pública do domínio.
+3. Preserve a pasta "assets" e suas subpastas.
+4. Confirme que cada página abre diretamente pelo endereço .html.
+5. Envie https://grupoconnecta.com.br/sitemap.xml no Google Search Console.
+
+SEO
+- Cada página possui title, meta description, Open Graph, Twitter Card e dados estruturados WebPage/BreadcrumbList.
+- Não foi adicionada tag rel=canonical, conforme orientação anterior.
+- O sitemap lista todas as páginas públicas incluídas neste pacote.
+- A indexação e os sitelinks são definidos pelo Google; não há garantia de exibição específica.
