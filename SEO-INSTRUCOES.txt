@@ -12,7 +12,7 @@ IMPLEMENTADO
 - Dados estruturados JSON-LD: Organization, WebSite, WebPage, Service, FAQPage e BreadcrumbList, conforme o conteúdo de cada página.
 - Referências de navegação estruturada atualizadas para as páginas HTML individuais, em vez de âncoras da página inicial.
 - Navegação e links internos com rótulos descritivos, incluindo Quem Somos, Telerradiologia, PACS / RIS, Locação de Equipamentos, Infraestrutura e Tecnologia e Contato.
-- Telefone de contato do segundo canal corrigido para +55 61 99204-1791 nos dados estruturados da organização.
+- Telefone de contato do segundo canal corrigido para +55 61 99323-5667 nos dados estruturados da organização.
 - Nenhuma tag rel=canonical foi adicionada. As URLs do sitemap são endereços absolutos para descoberta e não criam, por si só, uma diretiva canonical.
 
 COMO PUBLICAR
